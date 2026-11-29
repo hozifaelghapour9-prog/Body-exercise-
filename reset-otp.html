@@ -45,9 +45,7 @@
       margin-bottom: 8px;
     }
 
-    .brand span {
-      color: #00d5c4;
-    }
+    .brand span { color: #00d5c4; }
 
     .subtitle {
       color: #aaa;
@@ -88,9 +86,7 @@
       text-align: center;
     }
 
-    input:focus {
-      border-color: #00d5c4;
-    }
+    input:focus { border-color: #00d5c4; }
 
     button {
       width: 100%;
@@ -124,13 +120,8 @@
       line-height: 1.6;
     }
 
-    .error {
-      color: #ff7777;
-    }
-
-    .success {
-      color: #00d5c4;
-    }
+    .error { color: #ff7777; }
+    .success { color: #00d5c4; }
   </style>
 </head>
 
@@ -222,13 +213,13 @@
         const { data, error } = await db.auth.verifyOtp({
           email: email,
           token: token,
-          type: "email"
+          type: "recovery"
         });
 
         if (error) throw error;
 
         if (!data.session) {
-          throw new Error("لم يتم تسجيل الدخول بعد التحقق من الكود.");
+          throw new Error("لم يتم إنشاء جلسة استعادة كلمة المرور.");
         }
 
         sessionStorage.setItem("reset_verified", "true");
