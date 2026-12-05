@@ -1,1 +1,400 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>BODY EXERCISE</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Montserrat:ital,wght@0,800;0,900;1,900&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}:root{--turquoise-main:#00e5ff;--turquoise-glow:#00b8d4;--turquoise-dark:#006064;--bg-dark:#050a0c}body{background-color:var(--bg-dark);color:#fff;font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative}.gym-background{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,rgba(0,229,255,.18) 0%,transparent 55%),radial-gradient(circle at 50% 85%,rgba(0,229,255,.25) 0%,transparent 50%),linear-gradient(180deg,rgba(5,10,12,.75) 0%,rgba(5,10,12,.5) 50%,rgba(5,10,12,.92) 100%),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;z-index:-2}.neon-beams{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}.beam{position:absolute;background:var(--turquoise-main);box-shadow:0 0 15px var(--turquoise-main),0 0 30px var(--turquoise-glow);opacity:.7}.beam-top-left{width:140px;height:4px;top:40px;left:-20px;transform:rotate(25deg)}.beam-top-right{width:160px;height:4px;top:30px;right:-20px;transform:rotate(-28deg)}.floating-weights{position:fixed;inset:0;pointer-events:none;z-index:1}.weight-item{position:absolute;filter:drop-shadow(0 15px 25px rgba(0,0,0,.8)) drop-shadow(0 0 12px rgba(0,229,255,.3))}.dumbbell-tl{top:6%;left:5%;width:120px;animation:floatOne 5s ease-in-out infinite}.plate-tr{top:14%;right:6%;width:95px;animation:floatTwo 6s ease-in-out infinite}.plate-mr{top:52%;right:3%;width:85px;animation:floatThree 5.5s ease-in-out infinite}.hero-container{width:100%;max-width:480px;min-height:100vh;padding:40px 24px 35px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;z-index:2}.brand-section{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;margin-top:60px}.neon-circle{position:absolute;top:-55px;width:260px;height:260px;border-radius:50%;border:2.5px solid rgba(0,229,255,.8);box-shadow:0 0 20px rgba(0,229,255,.6),inset 0 0 20px rgba(0,229,255,.4);animation:pulseRing 4s ease-in-out infinite;z-index:-1}.orbital-ring{position:absolute;top:35px;width:340px;height:95px;border-radius:50%;border:3px solid var(--turquoise-main);border-top-color:transparent;box-shadow:0 8px 20px rgba(0,229,255,.8);transform:rotate(-12deg);animation:orbitGlow 3.5s ease-in-out infinite alternate;z-index:1;pointer-events:none}.muscle-icon{width:110px;height:110px;margin-bottom:-12px;z-index:2;filter:drop-shadow(0 5px 15px rgba(0,0,0,.8));animation:floatIcon 4s ease-in-out infinite}.title-wrapper{text-align:center;transform:skewY(-5deg);z-index:3;margin-bottom:28px}.title-body{font-family:'Montserrat',sans-serif;font-weight:900;font-style:italic;font-size:4.2rem;line-height:.9;letter-spacing:2px;background:linear-gradient(180deg,#fff 20%,#b0bec5 60%,#78909c 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 10px rgba(0,0,0,.9))}.title-exercise{font-family:'Montserrat',sans-serif;font-weight:900;font-style:italic;font-size:3.1rem;line-height:1;letter-spacing:1px;background:linear-gradient(180deg,#84ffff 0%,#00e5ff 50%,#00838f 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(0,229,255,.75)) drop-shadow(0 5px 8px rgba(0,0,0,.95))}.arabic-copy{text-align:center;z-index:3;margin-top:5px}.arabic-
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071313">
+<title>BODY EXERCISE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --teal: #28c6bd;
+  --teal-light: #8cf7ef;
+  --dark: #061011;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+  color: #fff;
+  background: var(--dark);
+}
+
+.screen {
+  min-height: 100svh;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 20px 30px;
+}
+
+/* خلفية الجيم */
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(2, 12, 13, .48),
+      rgba(2, 12, 13, .65) 45%,
+      rgba(2, 12, 13, .96)
+    ),
+    url("https://images.unsplash.com/photo-1778828494354-9b717d36dc99?auto=format&fit=crop&fm=jpg&q=85&w=1800");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+}
+
+/* إضاءة تركواز */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(40, 198, 189, .23),
+      transparent 58%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, .3),
+      transparent 50%,
+      rgba(0, 0, 0, .3)
+    );
+}
+
+/* حلقات الإضاءة */
+.light-ring {
+  position: absolute;
+  z-index: -1;
+  width: 340px;
+  height: 340px;
+  border: 2px solid rgba(40, 198, 189, .55);
+  border-radius: 50%;
+  top: 175px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow:
+    0 0 15px rgba(40, 198, 189, .35),
+    inset 0 0 18px rgba(40, 198, 189, .12);
+  pointer-events: none;
+}
+
+.light-ring.second {
+  width: 410px;
+  height: 410px;
+  top: 140px;
+  border-color: rgba(40, 198, 189, .18);
+}
+
+/* اسم الموقع */
+.logo {
+  direction: ltr;
+  font-size: clamp(39px, 10vw, 66px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -1px;
+  text-shadow: 0 4px 18px #000;
+  margin-top: 12px;
+}
+
+.logo .body {
+  color: #fff;
+}
+
+.logo .exercise {
+  color: var(--teal);
+}
+
+.logo-line {
+  height: 4px;
+  width: 100px;
+  margin: 15px auto 12px;
+  border-radius: 10px;
+  background: var(--teal);
+  box-shadow: 0 0 18px var(--teal);
+}
+
+/* أدوات الجيم */
+.equipment-area {
+  width: 100%;
+  max-width: 520px;
+  height: 340px;
+  position: relative;
+  margin: 4px auto 0;
+}
+
+/* الدنابل */
+.dumbbell {
+  position: absolute;
+  width: 145px;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 16px;
+  filter: drop-shadow(0 12px 15px rgba(0,0,0,.8));
+  animation: floatUpDown 3.4s ease-in-out infinite;
+}
+
+.dumbbell.left {
+  top: 24px;
+  left: -5px;
+  object-position: center;
+  transform: rotate(-13deg);
+}
+
+.dumbbell.right {
+  width: 125px;
+  height: 105px;
+  top: 82px;
+  right: -4px;
+  animation-delay: 1.2s;
+  object-position: center;
+}
+
+/* البار الحديد */
+.barbell {
+  position: absolute;
+  width: 100%;
+  height: 170px;
+  left: 0;
+  bottom: 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 18px;
+  filter: drop-shadow(0 15px 20px rgba(0,0,0,.85));
+  animation: barbellFloat 4s ease-in-out infinite;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 14%,
+    black 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 14%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+@keyframes floatUpDown {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -13px;
+  }
+}
+
+@keyframes barbellFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* النصوص */
+.headline {
+  font-size: clamp(25px, 6vw, 37px);
+  font-weight: 900;
+  line-height: 1.5;
+  margin-top: 0;
+  text-shadow: 0 3px 12px #000;
+}
+
+.description {
+  font-size: clamp(15px, 4vw, 19px);
+  font-weight: 600;
+  color: #e1f5f3;
+  line-height: 2;
+  margin-top: 7px;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 10px #000;
+}
+
+/* زر البداية */
+.start-button {
+  width: min(100%, 350px);
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  border-radius: 60px;
+  border: 1px solid var(--teal-light);
+  color: white;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 900;
+  background: linear-gradient(
+    120deg,
+    #087d78,
+    #2ac8be,
+    #087d78
+  );
+  box-shadow:
+    0 0 15px rgba(40, 198, 189, .65),
+    0 0 35px rgba(40, 198, 189, .25),
+    inset 0 1px 8px rgba(255,255,255,.25);
+  transition: .25s ease;
+}
+
+.start-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(40, 198, 189, .7);
+}
+
+.arrow {
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* تسجيل الدخول */
+.login-link {
+  margin-top: 22px;
+  color: #fff;
+  font-size: clamp(15px, 4vw, 19px);
+  font-weight: 600;
+  text-decoration: none;
+  text-shadow: 0 2px 8px #000;
+}
+
+.login-link strong {
+  color: var(--teal-light);
+}
+
+/* موبايل */
+@media (max-width: 480px) {
+  .screen {
+    padding: 28px 17px 30px;
+  }
+
+  .equipment-area {
+    height: 300px;
+  }
+
+  .dumbbell.left {
+    width: 118px;
+    height: 100px;
+    left: -10px;
+  }
+
+  .dumbbell.right {
+    width: 105px;
+    height: 95px;
+    right: -8px;
+  }
+
+  .barbell {
+    height: 145px;
+  }
+
+  .headline {
+    margin-top: 0;
+  }
+
+  .description {
+    margin-bottom: 22px;
+  }
+
+  .start-button {
+    min-height: 60px;
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dumbbell, .barbell {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="screen">
+
+  <div class="light-ring"></div>
+  <div class="light-ring second"></div>
+
+  <h1 class="logo">
+    <span class="body">BODY</span>
+    <span class="exercise"> EXERCISE</span>
+  </h1>
+
+  <div class="logo-line"></div>
+
+  <section class="equipment-area" aria-label="أدوات الجيم">
+
+    <img
+      class="dumbbell left"
+      src="https://images.unsplash.com/photo-1770493895453-4f758c40d11d?auto=format&fit=crop&fm=jpg&q=85&w=700"
+      alt="دنابل حديد"
+    >
+
+    <img
+      class="dumbbell right"
+      src="https://images.unsplash.com/photo-1770493895453-4f758c40d11d?auto=format&fit=crop&fm=jpg&q=85&w=700"
+      alt="أوزان رياضية"
+    >
+
+    <img
+      class="barbell"
+      src="https://images.unsplash.com/photo-1620188526357-ff08e03da266?auto=format&fit=crop&fm=jpg&q=85&w=1200"
+      alt="بار حديد وأوزان"
+    >
+
+  </section>
+
+  <h2 class="headline">
+    ابدأ رحلتك نحو جسم أقوى
+  </h2>
+
+  <p class="description">
+    تابع تمارينك، نظّم تقدمك، وحقق أهدافك.
+  </p>
+
+  <a class="start-button" href="login.html">
+    <span>ابدأ رحلتك</span>
+    <span class="arrow">←</span>
+  </a>
+
+  <a class="login-link" href="login.html">
+    لديك حساب بالفعل؟
+    <strong>تسجيل الدخول</strong>
+  </a>
+
+</main>
+
+</body>
+</html>
