@@ -3,10 +3,8 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1718">
-
-  <title>BODY EXERCISE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Body Exercise</title>
 
   <style>
     * {
@@ -15,33 +13,252 @@
       box-sizing: border-box;
     }
 
-    html,
-    body {
-      width: 100%;
-      min-height: 100%;
-      background: #0b1718;
-    }
-
     body {
       min-height: 100vh;
-      min-height: 100svh;
       overflow: hidden;
-      background:
-        radial-gradient(
-          ellipse at 50% 40%,
-          rgba(24, 166, 153, 0.20),
-          transparent 55%
-        ),
-        linear-gradient(
-          180deg,
-          #071514 0%,
-          #0b1718 50%,
-          #0b0e13 100%
-        );
+      background: #080d0e url("gym-bg.jpg") center center / cover no-repeat;
+      font-family: Arial, sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 9, 11, .52);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .welcome-screen {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .glass-box {
+      width: min(88vw, 520px);
+      height: min(65vh, 430px);
+      min-height: 280px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(183, 224, 210, .35);
+      border-radius: 28px;
+      background: rgba(13, 28, 29, .28);
+      box-shadow:
+        0 12px 45px rgba(0, 0, 0, .3),
+        inset 0 1px 1px rgba(255, 255, 255, .13);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+    }
+
+    .glass-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(183, 224, 210, .12),
+        transparent 45%,
+        rgba(183, 224, 210, .04)
+      );
+      pointer-events: none;
+    }
+
+    .equipment {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 35px;
+    }
+
+    /* Dumbbell */
+    .dumbbell {
+      width: 125px;
+      height: 35px;
+      position: relative;
+      animation: lift 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 12px 8px rgba(0,0,0,.5));
+    }
+
+    .dumbbell .handle {
+      position: absolute;
+      width: 65px;
+      height: 12px;
+      top: 11px;
+      left: 30px;
+      border-radius: 8px;
+      background: linear-gradient(#aeb8b6, #303a3b 45%, #101516);
+    }
+
+    .dumbbell .weight {
+      position: absolute;
+      width: 24px;
+      height: 35px;
+      top: 0;
+      border-radius: 7px;
+      background: linear-gradient(90deg, #080b0c, #596263 35%, #15191a 75%, #050708);
+      border: 1px solid #778080;
+    }
+
+    .dumbbell .left { left: 12px; }
+    .dumbbell .right { right: 12px; }
+
+    /* Barbell */
+    .barbell {
+      width: 155px;
+      height: 28px;
+      position: relative;
+      animation: lift 2.8s ease-in-out infinite .4s;
+      filter: drop-shadow(0 12px 8px rgba(0,0,0,.5));
+    }
+
+    .barbell .rod {
+      position: absolute;
+      top: 11px;
+      left: 0;
+      width: 155px;
+      height: 6px;
+      border-radius: 5px;
+      background: linear-gradient(#d5dfdc, #495252, #aeb8b6);
+    }
+
+    .barbell .plate {
+      position: absolute;
+      top: 0;
+      width: 23px;
+      height: 28px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #080b0c, #596263 45%, #111617);
+      border: 1px solid #7b8583;
+    }
+
+    .barbell .p1 { left: 8px; }
+    .barbell .p2 { left: 30px; }
+    .barbell .p3 { right: 30px; }
+    .barbell .p4 { right: 8px; }
+
+    /* Gym machine */
+    .machine {
+      width: 105px;
+      height: 150px;
+      position: relative;
+      animation: machineMove 3.2s ease-in-out infinite .7s;
+      filter: drop-shadow(0 12px 8px rgba(0,0,0,.5));
+    }
+
+    .machine .frame {
+      position: absolute;
+      width: 8px;
+      height: 135px;
+      left: 48px;
+      top: 5px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #101617, #a4afac, #242c2d);
+      transform: rotate(8deg);
+    }
+
+    .machine .base {
+      position: absolute;
+      width: 95px;
+      height: 9px;
+      bottom: 5px;
+      left: 5px;
+      border-radius: 8px;
+      background: linear-gradient(#8d9996, #171d1e);
+    }
+
+    .machine .seat {
+      position: absolute;
+      width: 55px;
+      height: 13px;
+      top: 75px;
+      left: 4px;
+      border-radius: 7px;
+      background: linear-gradient(#65716f, #111718);
+      transform: rotate(-8deg);
+    }
+
+    .machine .weight-stack {
+      position: absolute;
+      width: 28px;
+      height: 65px;
+      top: 30px;
+      right: 3px;
+      border-radius: 5px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #687270 0px,
+        #687270 5px,
+        #111718 6px,
+        #111718 10px
+      );
+      border: 1px solid #87918e;
+    }
+
+    @keyframes lift {
+      0%, 100% { transform: translateY(9px); }
+      50% { transform: translateY(-13px); }
+    }
+
+    @keyframes machineMove {
+      0%, 100% { transform: translateY(5px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @media (max-width: 480px) {
+      .glass-box {
+        width: 92vw;
+        height: 55vh;
+      }
+
+      .equipment {
+        gap: 12px;
+        transform: scale(.78);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dumbbell, .barbell, .machine {
+        animation: none;
+      }
     }
   </style>
 </head>
 
 <body>
+  <main class="welcome-screen">
+    <section class="glass-box">
+      <div class="equipment">
+
+        <div class="dumbbell">
+          <span class="handle"></span>
+          <span class="weight left"></span>
+          <span class="weight right"></span>
+        </div>
+
+        <div class="barbell">
+          <span class="rod"></span>
+          <span class="plate p1"></span>
+          <span class="plate p2"></span>
+          <span class="plate p3"></span>
+          <span class="plate p4"></span>
+        </div>
+
+        <div class="machine">
+          <span class="frame"></span>
+          <span class="base"></span>
+          <span class="seat"></span>
+          <span class="weight-stack"></span>
+        </div>
+
+      </div>
+    </section>
+  </main>
 </body>
 </html>
