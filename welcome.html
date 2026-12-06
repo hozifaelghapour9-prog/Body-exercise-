@@ -15,33 +15,48 @@
 
     html, body {
       width: 100%;
-      min-height: 100%;
+      height: 100%;
+      overflow: hidden;
       background: #000;
     }
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    .background {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: blur(12px);
+      transform: scale(1.08);
+      z-index: 0;
     }
 
-    .background {
-      display: block;
+    .main-image {
+      position: fixed;
+      inset: 0;
       width: 100%;
-      height: auto;
-      max-height: 100vh;
+      height: 100%;
       object-fit: contain;
       object-position: center;
+      z-index: 1;
     }
   </style>
 </head>
 
 <body>
+
   <img
     class="background"
     src="./IMG_٢٠٢٦١٢٠٧_٠٠٤٦٣٧.jpg"
+    alt=""
+  >
+
+  <img
+    class="main-image"
+    src="./IMG_٢٠٢٦١٢٠٧_٠٠٤٦٣٧.jpg"
     alt="Gym"
   >
+
 </body>
 </html>
