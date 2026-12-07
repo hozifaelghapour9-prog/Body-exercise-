@@ -27,7 +27,7 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* خلفية الجيم مع التغبيش والتعتيم */
+/* خلفية الجيم */
 body::before {
     content: "";
     position: fixed;
@@ -40,7 +40,7 @@ body::before {
     transform: scale(1.02);
 }
 
-/* طبقة تعتيم إضافية */
+/* طبقة التعتيم */
 body::after {
     content: "";
     position: fixed;
@@ -60,7 +60,7 @@ body::after {
     overflow: hidden;
 }
 
-/* إعدادات عامة للأوزان */
+/* إعدادات الأوزان */
 .floating {
     position: absolute;
     display: block;
@@ -72,9 +72,9 @@ body::after {
     will-change: transform;
 }
 
-/* الدمبل العلوي */
+/* الدمبل */
 .dumbbell {
-    width: 30%;
+    width: 23%;
     top: 9%;
     left: 5%;
     animation-name: float1;
@@ -83,7 +83,7 @@ body::after {
 
 /* قرص الوزن */
 .plate {
-    width: 25%;
+    width: 19%;
     top: 17%;
     right: 8%;
     animation-name: float2;
@@ -92,7 +92,7 @@ body::after {
 
 /* مقبض الكابل */
 .cable {
-    width: 25%;
+    width: 19%;
     top: 29%;
     right: 3%;
     animation-name: float3;
@@ -101,7 +101,7 @@ body::after {
 
 /* الكيتل بيل */
 .kettlebell {
-    width: 25%;
+    width: 19%;
     top: 32%;
     left: 3%;
     animation-name: float4;
@@ -110,9 +110,9 @@ body::after {
 
 /* EZ CURL BAR المنحني */
 .ezbar {
-    width: 78%;
+    width: 62%;
     top: 43%;
-    left: 11%;
+    left: 19%;
     animation-name: float5;
     animation-duration: 7s;
     z-index: 3;
@@ -120,7 +120,7 @@ body::after {
 
 /* زوج الدمبلز */
 .pair {
-    width: 35%;
+    width: 27%;
     bottom: 13%;
     left: 5%;
     animation-name: float6;
@@ -187,33 +187,35 @@ body::after {
     }
 }
 
-/* ضبط المقاسات للموبايل */
+/* مقاسات الموبايل */
 @media (max-width: 480px) {
+
     .dumbbell {
-        width: 31%;
+        width: 24%;
     }
 
     .plate {
-        width: 26%;
+        width: 20%;
     }
 
     .cable {
-        width: 25%;
+        width: 19%;
     }
 
     .kettlebell {
-        width: 26%;
+        width: 20%;
     }
 
     .ezbar {
-        width: 84%;
-        left: 8%;
+        width: 68%;
+        left: 16%;
     }
 
     .pair {
-        width: 36%;
+        width: 28%;
     }
 }
+
 </style>
 </head>
 
@@ -221,42 +223,36 @@ body::after {
 
 <div class="gym-scene">
 
-    <!-- الدمبل -->
     <img
         class="floating dumbbell"
         src="./floating-dumbbell.png"
         alt="Dumbbell"
     >
 
-    <!-- قرص الوزن -->
     <img
         class="floating plate"
         src="./floating-weight-plate.png"
         alt="Weight Plate"
     >
 
-    <!-- مقبض الكابل -->
     <img
         class="floating cable"
         src="./floating-cable-handle.png"
         alt="Cable Handle"
     >
 
-    <!-- الكيتل بيل -->
     <img
         class="floating kettlebell"
         src="./floating-kettlebell.png"
         alt="Kettlebell"
     >
 
-    <!-- EZ CURL BAR -->
     <img
         class="floating ezbar"
         src="./floating-ez-bar-1.png"
         alt="EZ Curl Bar"
     >
 
-    <!-- زوج الدمبلز -->
     <img
         class="floating pair"
         src="./floating-pair-dumbbells.png"
@@ -266,5 +262,4 @@ body::after {
 </div>
 
 </body>
-        </html>
-        
+</html>
