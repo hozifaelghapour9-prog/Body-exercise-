@@ -2,51 +2,190 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome - Gym</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
-    }
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: #000;
+    position: relative;
+    font-family: Arial, sans-serif;
+}
 
-    body {
-      position: relative;
-    }
+/* خلفية الجيم مع التعتيم والتغبيش */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -8px;
+    z-index: -2;
+    background:
+        url("./IMG_٢٠٢٦١٢٠٧_٠٠٤٦٣٧.jpg")
+        center center / cover no-repeat;
+    filter: blur(3px) brightness(.55);
+    transform: scale(1.02);
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -5px;
+/* طبقة تعتيم إضافية */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0, 0, 0, .25);
+    pointer-events: none;
+}
 
-      background-image:
-        linear-gradient(
-          rgba(0, 0, 0, 0.55),
-          rgba(0, 0, 0, 0.55)
-        ),
-        url("./IMG_٢٠٢٦١٢٠٧_٠٠٤٦٣٧.jpg");
+/* مساحة الأوزان */
+.gym-scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+}
 
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
+/* شكل الأوزان */
+.floating {
+    position: absolute;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,.8));
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    will-change: transform;
+}
 
-      filter: blur(3px) brightness(0.85);
+/* الدمبل العلوي */
+.dumbbell {
+    width: 30%;
+    top: 9%;
+    left: 5%;
+    animation: float1 5s infinite alternate ease-in-out;
+}
 
-      z-index: 0;
-    }
-  </style>
+/* قرص الوزن */
+.plate {
+    width: 25%;
+    top: 17%;
+    right: 8%;
+    animation: float2 6s infinite alternate ease-in-out;
+}
+
+/* حبل الكابل */
+.cable {
+    width: 25%;
+    top: 29%;
+    right: 3%;
+    animation: float3 5.5s infinite alternate ease-in-out;
+}
+
+/* الكيتل بيل */
+.kettlebell {
+    width: 25%;
+    top: 32%;
+    left: 3%;
+    animation: float4 6s infinite alternate ease-in-out;
+}
+
+/* EZ BAR المنحني */
+.ezbar {
+    width: 78%;
+    top: 43%;
+    left: 11%;
+    animation: float5 7s infinite alternate ease-in-out;
+}
+
+/* دمبلز صغيرة */
+.pair {
+    width: 35%;
+    bottom: 13%;
+    left: 5%;
+    animation: float6 5s infinite alternate ease-in-out;
+}
+
+/* حركات مستقلة */
+@keyframes float1 {
+    from { transform: translate(0, 0) rotate(-5deg); }
+    to   { transform: translate(12px, -18px) rotate(4deg); }
+}
+
+@keyframes float2 {
+    from { transform: translate(0, 0) rotate(5deg); }
+    to   { transform: translate(-15px, 14px) rotate(-5deg); }
+}
+
+@keyframes float3 {
+    from { transform: translate(0, 0) rotate(-4deg); }
+    to   { transform: translate(-10px, -15px) rotate(5deg); }
+}
+
+@keyframes float4 {
+    from { transform: translate(0, 0) rotate(4deg); }
+    to   { transform: translate(12px, 12px) rotate(-4deg); }
+}
+
+@keyframes float5 {
+    from { transform: translateY(0) rotate(-2deg); }
+    to   { transform: translateY(-16px) rotate(2deg); }
+}
+
+@keyframes float6 {
+    from { transform: translate(0, 0) rotate(3deg); }
+    to   { transform: translate(15px, -12px) rotate(-4deg); }
+}
+
+/* ضبط المقاسات للشاشات الصغيرة */
+@media (max-width: 480px) {
+    .dumbbell { width: 31%; }
+    .plate { width: 26%; }
+    .cable { width: 25%; }
+    .kettlebell { width: 26%; }
+    .ezbar { width: 84%; left: 8%; }
+    .pair { width: 36%; }
+}
+</style>
 </head>
 
 <body>
+
+<div class="gym-scene">
+
+    <img class="floating dumbbell"
+         src="./floating-dumbbell.png"
+         alt="Dumbbell">
+
+    <img class="floating plate"
+         src="./floating-weight-plate.png"
+         alt="Weight plate">
+
+    <img class="floating cable"
+         src="./floating-cable-handle.png"
+         alt="Cable handle">
+
+    <img class="floating kettlebell"
+         src="./floating-kettlebell.png"
+         alt="Kettlebell">
+
+    <img class="floating ezbar"
+         src="./floating-ez-bar.png"
+         alt="EZ Curl Bar">
+
+    <img class="floating pair"
+         src="./floating-pair-dumbbells.png"
+         alt="Dumbbells">
+
+</div>
+
 </body>
-</html>
+  </html>
+  
