@@ -2,297 +2,299 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Welcome - Gym</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Exercise</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-}
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: #000;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-body {
-    min-height: 100vh;
-    min-height: 100svh;
-    position: relative;
-    background: #000;
-    font-family: Arial, sans-serif;
-}
+        /* خلفية الجيم */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -5px;
+            background:
+                url("./IMG_٢٠٢٦١٢٠٧_٠٠٤٦٣٧.jpg")
+                center center / cover no-repeat;
+            filter: blur(3px) brightness(.55);
+            z-index: -2;
+        }
 
-/* خلفية الجيم */
-body::before {
-    content: "";
-    position: fixed;
-    inset: -8px;
-    z-index: 0;
-    background:
-        url("./IMG_٢٠٢٦١٢٠٧_٠٠٤٦٣٧.jpg")
-        center center / cover no-repeat;
-    filter: blur(3px) brightness(.55);
-    transform: scale(1.02);
-}
+        /* طبقة التعتيم */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .25);
+            z-index: -1;
+        }
 
-/* طبقة التعتيم */
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    background: rgba(0, 0, 0, .25);
-    pointer-events: none;
-}
+        /* اسم الموقع */
+        .brand-name {
+            position: absolute;
+            top: 2%;
+            left: 50%;
+            transform: translateX(-50%);
+            direction: ltr;
+            display: flex;
+            gap: 7px;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            font-size: clamp(28px, 6vw, 42px);
+            font-weight: 900;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, .8);
+            z-index: 5;
+        }
 
-/* مساحة الصفحة */
-.gym-scene {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
-}
+        .brand-body {
+            color: #fff;
+        }
 
-/* إعدادات الأوزان */
-.floating {
-    position: absolute;
-    display: block;
-    object-fit: contain;
-    filter: drop-shadow(0 8px 12px rgba(0,0,0,.8));
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-    will-change: transform;
-}
+        .brand-exercise {
+            color: #20CFC5;
+        }
 
-/* الدمبل */
-.dumbbell {
-    width: 21%;
-    top: 9%;
-    left: 5%;
-    animation-name: float1;
-    animation-duration: 5s;
-}
+        /* الأوزان العائمة */
+        .weight {
+            position: absolute;
+            height: auto;
+            object-fit: contain;
+            pointer-events: none;
+            user-select: none;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .5));
+        }
 
-/* قرص الوزن */
-.plate {
-    width: 17%;
-    top: 17%;
-    right: 8%;
-    animation-name: float2;
-    animation-duration: 6s;
-}
+        .dumbbell {
+            width: 21%;
+            top: 9%;
+            left: 5%;
+            animation: float1 5s ease-in-out infinite;
+        }
 
-/* مقبض الكابل */
-.cable {
-    width: 17%;
-    top: 29%;
-    right: 3%;
-    animation-name: float3;
-    animation-duration: 5.5s;
-}
+        .plate {
+            width: 17%;
+            top: 17%;
+            right: 8%;
+            animation: float2 6s ease-in-out infinite;
+        }
 
-/* الكيتل بيل */
-.kettlebell {
-    width: 17%;
-    top: 32%;
-    left: 3%;
-    animation-name: float4;
-    animation-duration: 6s;
-}
+        .cable {
+            width: 17%;
+            top: 29%;
+            right: 3%;
+            animation: float3 5.5s ease-in-out infinite;
+        }
 
-/* زوج الدمبلز */
-.pair {
-    width: 24%;
-    bottom: 13%;
-    left: 5%;
-    animation-name: float6;
-    animation-duration: 5s;
-}
+        .kettlebell {
+            width: 17%;
+            top: 32%;
+            left: 3%;
+            animation: float4 6.5s ease-in-out infinite;
+        }
 
-/* الكلام في المنتصف */
-.welcome-content {
-    position: absolute;
-    z-index: 5;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 500px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-}
+        .pair {
+            width: 24%;
+            bottom: 13%;
+            left: 5%;
+            animation: float6 5.8s ease-in-out infinite;
+        }
 
-/* العنوان */
-.welcome-text {
-    color: #ffffff;
-    font-size: clamp(22px, 5vw, 36px);
-    font-weight: bold;
-    line-height: 1.8;
-    text-shadow: 0 3px 12px rgba(0,0,0,.9);
-}
+        /* حركات عائمة مستقلة */
+        @keyframes float1 {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-18px) rotate(5deg);
+            }
+        }
 
-/* زر ابدأ الآن */
-.start-button {
-    display: inline-block;
-    width: 220px;
-    padding: 15px 20px;
-    background: #20CFC5;
-    color: #071b1a;
-    font-size: 20px;
-    font-weight: bold;
-    text-decoration: none;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    box-shadow: 0 5px 20px rgba(32,207,197,.35);
-    transition: .3s ease;
-}
+        @keyframes float2 {
+            0%, 100% {
+                transform: translateY(0) rotate(5deg);
+            }
+            50% {
+                transform: translateY(16px) rotate(-5deg);
+            }
+        }
 
-.start-button:hover {
-    background: #16b8ae;
-    transform: scale(1.05);
-}
+        @keyframes float3 {
+            0%, 100% {
+                transform: translateY(0) rotate(-4deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(4deg);
+            }
+        }
 
-/* حركة الدمبل */
-@keyframes float1 {
-    from {
-        transform: translate(0, 0) rotate(-5deg);
-    }
-    to {
-        transform: translate(12px, -18px) rotate(4deg);
-    }
-}
+        @keyframes float4 {
+            0%, 100% {
+                transform: translateY(0) rotate(4deg);
+            }
+            50% {
+                transform: translateY(18px) rotate(-4deg);
+            }
+        }
 
-/* حركة قرص الوزن */
-@keyframes float2 {
-    from {
-        transform: translate(0, 0) rotate(5deg);
-    }
-    to {
-        transform: translate(-15px, 14px) rotate(-5deg);
-    }
-}
+        @keyframes float6 {
+            0%, 100% {
+                transform: translateY(0) rotate(-4deg);
+            }
+            50% {
+                transform: translateY(-16px) rotate(4deg);
+            }
+        }
 
-/* حركة الكابل */
-@keyframes float3 {
-    from {
-        transform: translate(0, 0) rotate(-4deg);
-    }
-    to {
-        transform: translate(-10px, -15px) rotate(5deg);
-    }
-}
+        /* المحتوى الرئيسي */
+        .content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+        }
 
-/* حركة الكيتل بيل */
-@keyframes float4 {
-    from {
-        transform: translate(0, 0) rotate(4deg);
-    }
-    to {
-        transform: translate(12px, 12px) rotate(-4deg);
-    }
-}
+        .welcome-text {
+            color: #fff;
+            font-size: clamp(25px, 5vw, 38px);
+            font-weight: 900;
+            line-height: 1.8;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, .9);
+        }
 
-/* حركة الدمبلز الصغيرة */
-@keyframes float6 {
-    from {
-        transform: translate(0, 0) rotate(3deg);
-    }
-    to {
-        transform: translate(15px, -12px) rotate(-4deg);
-    }
-}
+        /* زر ابدأ الآن */
+        .start-button {
+            display: inline-block;
+            width: 220px;
+            padding: 15px 20px;
+            background: #20CFC5;
+            color: #062b29;
+            text-decoration: none;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 900;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, .35);
+            transition: .3s ease;
+        }
 
-/* مقاسات الموبايل */
-@media (max-width: 480px) {
+        .start-button:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
 
-    .dumbbell {
-        width: 22%;
-    }
+        /* إعدادات الموبايل */
+        @media (max-width: 480px) {
+            .brand-name {
+                top: 2%;
+                font-size: 30px;
+            }
 
-    .plate {
-        width: 18%;
-    }
+            .dumbbell {
+                width: 22%;
+                top: 9%;
+                left: 5%;
+            }
 
-    .cable {
-        width: 17%;
-    }
+            .plate {
+                width: 18%;
+                top: 17%;
+                right: 8%;
+            }
 
-    .kettlebell {
-        width: 18%;
-    }
+            .cable {
+                width: 17%;
+                top: 29%;
+                right: 3%;
+            }
 
-    .pair {
-        width: 25%;
-    }
+            .kettlebell {
+                width: 18%;
+                top: 32%;
+                left: 3%;
+            }
 
-    .welcome-content {
-        width: 92%;
-        gap: 16px;
-    }
+            .pair {
+                width: 25%;
+                bottom: 13%;
+                left: 5%;
+            }
 
-    .welcome-text {
-        font-size: 25px;
-    }
+            .welcome-text {
+                font-size: 25px;
+            }
 
-    .start-button {
-        width: 220px;
-        font-size: 18px;
-        padding: 14px 20px;
-    }
-}
-
-</style>
+            .start-button {
+                font-size: 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="gym-scene">
+    <!-- اسم الموقع في أعلى الشاشة -->
+    <div class="brand-name">
+        <span class="brand-body">Body</span>
+        <span class="brand-exercise">Exercise</span>
+    </div>
 
-    <!-- الأوزان -->
+    <!-- الأوزان العائمة -->
     <img
-        class="floating dumbbell"
         src="./floating-dumbbell.png"
+        class="weight dumbbell"
         alt="Dumbbell"
     >
 
     <img
-        class="floating plate"
         src="./floating-weight-plate.png"
+        class="weight plate"
         alt="Weight Plate"
     >
 
     <img
-        class="floating cable"
         src="./floating-cable-handle.png"
+        class="weight cable"
         alt="Cable Handle"
     >
 
     <img
-        class="floating kettlebell"
         src="./floating-kettlebell.png"
+        class="weight kettlebell"
         alt="Kettlebell"
     >
 
     <img
-        class="floating pair"
         src="./floating-pair-dumbbells.png"
-        alt="Dumbbells"
+        class="weight pair"
+        alt="Pair of Dumbbells"
     >
 
-    <!-- الكلام والزر -->
-    <div class="welcome-content">
+    <!-- النص والزر -->
+    <main class="content">
 
         <h1 class="welcome-text">
             أهلاً بك في عالم القوة
@@ -304,10 +306,8 @@ body::after {
             ابدأ الآن
         </a>
 
-    </div>
-
-</div>
+    </main>
 
 </body>
-        </html>
-        
+    </html>
+    
