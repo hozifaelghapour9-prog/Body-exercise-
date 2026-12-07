@@ -50,7 +50,7 @@ body::after {
     pointer-events: none;
 }
 
-/* مساحة الأوزان */
+/* مساحة الصفحة */
 .gym-scene {
     position: relative;
     z-index: 2;
@@ -115,6 +115,53 @@ body::after {
     left: 5%;
     animation-name: float6;
     animation-duration: 5s;
+}
+
+/* الكلام في المنتصف */
+.welcome-content {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* العنوان */
+.welcome-text {
+    color: #ffffff;
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: bold;
+    line-height: 1.8;
+    text-shadow: 0 3px 12px rgba(0,0,0,.9);
+}
+
+/* زر ابدأ الآن */
+.start-button {
+    display: inline-block;
+    width: 220px;
+    padding: 15px 20px;
+    background: #20CFC5;
+    color: #071b1a;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(32,207,197,.35);
+    transition: .3s ease;
+}
+
+.start-button:hover {
+    background: #16b8ae;
+    transform: scale(1.05);
 }
 
 /* حركة الدمبل */
@@ -189,6 +236,21 @@ body::after {
     .pair {
         width: 25%;
     }
+
+    .welcome-content {
+        width: 92%;
+        gap: 16px;
+    }
+
+    .welcome-text {
+        font-size: 25px;
+    }
+
+    .start-button {
+        width: 220px;
+        font-size: 18px;
+        padding: 14px 20px;
+    }
 }
 
 </style>
@@ -198,6 +260,7 @@ body::after {
 
 <div class="gym-scene">
 
+    <!-- الأوزان -->
     <img
         class="floating dumbbell"
         src="./floating-dumbbell.png"
@@ -228,7 +291,23 @@ body::after {
         alt="Dumbbells"
     >
 
+    <!-- الكلام والزر -->
+    <div class="welcome-content">
+
+        <h1 class="welcome-text">
+            أهلاً بك في عالم القوة
+            <br>
+            ابنِ جسمك.. واصنع قوتك
+        </h1>
+
+        <a href="./login.html" class="start-button">
+            ابدأ الآن
+        </a>
+
+    </div>
+
 </div>
 
 </body>
-</html>
+        </html>
+        
