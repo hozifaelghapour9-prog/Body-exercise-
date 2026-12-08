@@ -116,17 +116,20 @@
             z-index: 7;
         }
 
+        /* رفع الكلام فقط مع تثبيت الزر */
         .content h1 {
+            position: relative;
+            top: -20px;
             font-size: 30px;
             line-height: 1.8;
             font-weight: bold;
             text-shadow: 0 2px 10px rgba(0,0,0,.6);
         }
 
-        /* زر ابدأ الآن */
+        /* الزر ثابت في مكانه */
         .start-button {
             display: inline-block;
-            margin-top: 30px;
+            margin-top: 45px;
             width: 220px;
             padding: 15px;
             border-radius: 35px;
@@ -160,11 +163,12 @@
             }
 
             .content h1 {
+                top: -20px;
                 font-size: 25px;
             }
 
             .start-button {
-                margin-top: 30px;
+                margin-top: 45px;
             }
 
             .weight:nth-child(5) {
