@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عالم القوة</title>
+    <title>Body Exercise</title>
 
     <style>
         * {
@@ -47,32 +47,37 @@
             animation: float 4s ease-in-out infinite;
         }
 
+        /* الدمبل الأول */
         .weight:nth-child(1) {
             top: 18%;
             left: 12%;
         }
 
+        /* طارة الوزن */
         .weight:nth-child(2) {
             top: 35%;
             right: 10%;
-            animation-delay: .5s;
         }
 
+        /* مقبض الكابل */
         .weight:nth-child(3) {
             top: 55%;
             left: 8%;
             animation-delay: 1s;
         }
 
+        /* الكيتل بيل */
         .weight:nth-child(4) {
             top: 65%;
             right: 12%;
             animation-delay: 1.5s;
         }
 
+        /* الدمبل الموجود تحت طارة الوزن - نقلناه للشمال */
         .weight:nth-child(5) {
             top: 42%;
-            left: 75%;
+            left: 10%;
+            right: auto;
             animation-delay: 2s;
         }
 
@@ -80,14 +85,16 @@
             0%, 100% {
                 transform: translateY(0);
             }
+
             50% {
                 transform: translateY(-15px);
             }
         }
 
+        /* الشعار */
         .logo {
             position: absolute;
-            top: 17%;
+            top: 20%;
             left: 50%;
             transform: translateX(-50%);
             width: 260px;
@@ -101,6 +108,7 @@
             object-fit: contain;
         }
 
+        /* الكلام والزر */
         .content {
             position: absolute;
             top: 50%;
@@ -119,6 +127,7 @@
             text-shadow: 0 2px 10px rgba(0,0,0,.6);
         }
 
+        /* زر ابدأ الآن */
         .start-button {
             display: inline-block;
             margin-top: 30px;
@@ -140,7 +149,7 @@
 
         @media (max-width: 600px) {
             .logo {
-                top: 17%;
+                top: 20%;
                 width: 230px;
             }
 
@@ -160,6 +169,11 @@
             .start-button {
                 margin-top: 30px;
             }
+
+            .weight:nth-child(5) {
+                left: 10%;
+                right: auto;
+            }
         }
     </style>
 </head>
@@ -177,7 +191,10 @@
     </div>
 
     <div class="logo">
-        <img src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png" alt="شعار الموقع">
+        <img
+            src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png"
+            alt="Body Exercise Logo"
+        >
     </div>
 
     <div class="content">
@@ -187,7 +204,9 @@
             ابنِ جسمك.. واصنع قوتك
         </h1>
 
-        <a href="./login.html" class="start-button">ابدأ الآن</a>
+        <a href="./login.html" class="start-button">
+            ابدأ الآن
+        </a>
     </div>
 
 </body>
