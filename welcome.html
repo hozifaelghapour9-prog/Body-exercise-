@@ -30,8 +30,7 @@
             content: "";
             position: fixed;
             inset: -5px;
-            background:
-                url("./IMG_٢٠٢٦١٢٠٧_٠٠٤٦٣٧.jpg")
+            background: url("./IMG_٢٠٢٦١٢٠٧_٠٠٤٦٣٧.jpg")
                 center center / cover no-repeat;
             filter: blur(3px) brightness(.55);
             z-index: -2;
@@ -46,21 +45,31 @@
             z-index: -1;
         }
 
-        /* اسم الموقع */
+        /* شعار الموقع */
         .brand-name {
             position: absolute;
             top: 2%;
             left: 50%;
-            transform: translateX(-50%);
+            transform: translateX(-50%) skewX(-12deg);
             direction: ltr;
+
             display: flex;
-            gap: 7px;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 0;
+
             white-space: nowrap;
-            font-size: clamp(28px, 6vw, 42px);
-            font-weight: 900;
-            text-shadow: 0 3px 12px rgba(0, 0, 0, .8);
+            font-size: clamp(35px, 10vw, 58px);
+            font-weight: 1000;
+            font-style: italic;
+            line-height: .88;
+            letter-spacing: 2px;
+
+            text-shadow:
+                0 3px 3px rgba(0, 0, 0, .9),
+                0 5px 12px rgba(0, 0, 0, .7);
+
             z-index: 5;
         }
 
@@ -70,6 +79,7 @@
 
         .brand-exercise {
             color: #20CFC5;
+            font-size: .88em;
         }
 
         /* الأوزان العائمة */
@@ -117,7 +127,7 @@
             animation: float6 5.8s ease-in-out infinite;
         }
 
-        /* حركات عائمة مستقلة */
+        /* حركات الأوزان */
         @keyframes float1 {
             0%, 100% {
                 transform: translateY(0) rotate(-5deg);
@@ -170,6 +180,7 @@
             width: 100%;
             padding: 20px;
             text-align: center;
+
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -190,13 +201,16 @@
             display: inline-block;
             width: 220px;
             padding: 15px 20px;
+
             background: #20CFC5;
             color: #062b29;
             text-decoration: none;
             border: none;
             border-radius: 12px;
+
             font-size: 20px;
             font-weight: 900;
+
             box-shadow: 0 5px 18px rgba(0, 0, 0, .35);
             transition: .3s ease;
         }
@@ -210,7 +224,9 @@
         @media (max-width: 480px) {
             .brand-name {
                 top: 2%;
-                font-size: 30px;
+                font-size: 38px;
+                letter-spacing: 1px;
+                transform: translateX(-50%) skewX(-12deg);
             }
 
             .dumbbell {
@@ -256,42 +272,27 @@
 
 <body>
 
-    <!-- اسم الموقع في أعلى الشاشة -->
+    <!-- شعار الموقع -->
     <div class="brand-name">
-        <span class="brand-body">Body</span>
-        <span class="brand-exercise">Exercise</span>
+        <span class="brand-body">BODY</span>
+        <span class="brand-exercise">EXERCISE</span>
     </div>
 
     <!-- الأوزان العائمة -->
-    <img
-        src="./floating-dumbbell.png"
-        class="weight dumbbell"
-        alt="Dumbbell"
-    >
+    <img src="./floating-dumbbell.png"
+         class="weight dumbbell" alt="Dumbbell">
 
-    <img
-        src="./floating-weight-plate.png"
-        class="weight plate"
-        alt="Weight Plate"
-    >
+    <img src="./floating-weight-plate.png"
+         class="weight plate" alt="Weight Plate">
 
-    <img
-        src="./floating-cable-handle.png"
-        class="weight cable"
-        alt="Cable Handle"
-    >
+    <img src="./floating-cable-handle.png"
+         class="weight cable" alt="Cable Handle">
 
-    <img
-        src="./floating-kettlebell.png"
-        class="weight kettlebell"
-        alt="Kettlebell"
-    >
+    <img src="./floating-kettlebell.png"
+         class="weight kettlebell" alt="Kettlebell">
 
-    <img
-        src="./floating-pair-dumbbells.png"
-        class="weight pair"
-        alt="Pair of Dumbbells"
-    >
+    <img src="./floating-pair-dumbbells.png"
+         class="weight pair" alt="Pair of Dumbbells">
 
     <!-- النص والزر -->
     <main class="content">
@@ -309,5 +310,4 @@
     </main>
 
 </body>
-    </html>
-    
+</html>
