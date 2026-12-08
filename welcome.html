@@ -45,41 +45,22 @@
             z-index: -1;
         }
 
-        /* شعار الموقع */
-        .brand-name {
+        /* شعار BODY EXERCISE */
+        .brand-logo {
             position: absolute;
-            top: 2%;
+            top: 6%;
             left: 50%;
-            transform: translateX(-50%) skewX(-12deg);
-            direction: ltr;
+            transform: translateX(-50%);
 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0;
+            display: block;
+            width: 88%;
+            max-width: 520px;
+            height: auto;
 
-            white-space: nowrap;
-            font-size: clamp(35px, 10vw, 58px);
-            font-weight: 1000;
-            font-style: italic;
-            line-height: .88;
-            letter-spacing: 2px;
-
-            text-shadow:
-                0 3px 3px rgba(0, 0, 0, .9),
-                0 5px 12px rgba(0, 0, 0, .7);
-
+            object-fit: contain;
             z-index: 5;
-        }
 
-        .brand-body {
-            color: #fff;
-        }
-
-        .brand-exercise {
-            color: #20CFC5;
-            font-size: .88em;
+            filter: drop-shadow(0 5px 12px rgba(0, 0, 0, .6));
         }
 
         /* الأوزان العائمة */
@@ -127,7 +108,7 @@
             animation: float6 5.8s ease-in-out infinite;
         }
 
-        /* حركات الأوزان */
+        /* حركة الأوزان */
         @keyframes float1 {
             0%, 100% {
                 transform: translateY(0) rotate(-5deg);
@@ -222,11 +203,10 @@
 
         /* إعدادات الموبايل */
         @media (max-width: 480px) {
-            .brand-name {
-                top: 2%;
-                font-size: 38px;
-                letter-spacing: 1px;
-                transform: translateX(-50%) skewX(-12deg);
+            .brand-logo {
+                top: 6%;
+                width: 92%;
+                max-width: 420px;
             }
 
             .dumbbell {
@@ -272,27 +252,43 @@
 
 <body>
 
-    <!-- شعار الموقع -->
-    <div class="brand-name">
-        <span class="brand-body">BODY</span>
-        <span class="brand-exercise">EXERCISE</span>
-    </div>
+    <!-- صورة الشعار -->
+    <img
+        src="./logo.jpg"
+        class="brand-logo"
+        alt="BODY EXERCISE Logo"
+    >
 
     <!-- الأوزان العائمة -->
-    <img src="./floating-dumbbell.png"
-         class="weight dumbbell" alt="Dumbbell">
+    <img
+        src="./floating-dumbbell.png"
+        class="weight dumbbell"
+        alt="Dumbbell"
+    >
 
-    <img src="./floating-weight-plate.png"
-         class="weight plate" alt="Weight Plate">
+    <img
+        src="./floating-weight-plate.png"
+        class="weight plate"
+        alt="Weight Plate"
+    >
 
-    <img src="./floating-cable-handle.png"
-         class="weight cable" alt="Cable Handle">
+    <img
+        src="./floating-cable-handle.png"
+        class="weight cable"
+        alt="Cable Handle"
+    >
 
-    <img src="./floating-kettlebell.png"
-         class="weight kettlebell" alt="Kettlebell">
+    <img
+        src="./floating-kettlebell.png"
+        class="weight kettlebell"
+        alt="Kettlebell"
+    >
 
-    <img src="./floating-pair-dumbbells.png"
-         class="weight pair" alt="Pair of Dumbbells">
+    <img
+        src="./floating-pair-dumbbells.png"
+        class="weight pair"
+        alt="Pair of Dumbbells"
+    >
 
     <!-- النص والزر -->
     <main class="content">
