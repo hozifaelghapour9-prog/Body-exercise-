@@ -2,209 +2,187 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Body Exercise</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عالم القوة</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            min-height: 100vh;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
-            background: #000;
-            color: white;
-        }
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: white;
+}
 
-        .background {
-            position: fixed;
-            inset: 0;
-            background:
-                linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)),
-                url("./IMG_٢٠٢٦١٢٠٧_٠٠٤٦٣٧.jpg") center / cover no-repeat;
-            filter: blur(3px) brightness(.55);
-            transform: scale(1.04);
-            z-index: 0;
-        }
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)),
+        url("./IMG_٢٠٢٦١٢٠٧_٠٠٤٦٣٧.jpg") center/cover no-repeat;
+    filter: blur(3px) brightness(.55);
+    transform: scale(1.04);
+    z-index: 1;
+}
 
-        .weights {
-            position: absolute;
-            inset: 0;
-            z-index: 6;
-            pointer-events: none;
-        }
+.logo {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    max-width: 80%;
+    z-index: 5;
+}
 
-        .weight {
-            position: absolute;
-            width: 85px;
-            height: 85px;
-            object-fit: contain;
-            animation: float 4s ease-in-out infinite;
-        }
+.weight {
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    z-index: 6;
+    animation: float 4s ease-in-out infinite;
+}
 
-        .weight:nth-child(1) {
-            top: 18%;
-            left: 12%;
-        }
+.weight:nth-of-type(2) {
+    top: 18%;
+    left: 12%;
+}
 
-        .weight:nth-child(2) {
-            top: 35%;
-            right: 10%;
-        }
+.weight:nth-of-type(3) {
+    top: 35%;
+    right: 10%;
+    animation-delay: .5s;
+}
 
-        .weight:nth-child(3) {
-            top: 55%;
-            left: 8%;
-            animation-delay: 1s;
-        }
+.weight:nth-of-type(4) {
+    top: 55%;
+    left: 8%;
+    animation-delay: 1s;
+}
 
-        .weight:nth-child(4) {
-            top: 65%;
-            right: 12%;
-            animation-delay: 1.5s;
-        }
+.weight:nth-of-type(5) {
+    top: 65%;
+    right: 12%;
+    animation-delay: 1.5s;
+}
 
-        /* الدمبل في الناحية الشمال */
-        .weight:nth-child(5) {
-            top: 42%;
-            left: 10%;
-            right: auto;
-            animation-delay: 2s;
-        }
+.weight:nth-of-type(6) {
+    top: 42%;
+    left: 10%;
+    right: auto;
+    animation-delay: 2s;
+}
 
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0);
-            }
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
 
-            50% {
-                transform: translateY(-15px);
-            }
-        }
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
 
-        /* الشعار */
-        .logo {
-            position: absolute;
-            top: 30%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 300px;
-            max-width: 75%;
-            z-index: 5;
-        }
+.content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 150px);
+    width: 100%;
+    padding: 0 15px;
+    text-align: center;
+    z-index: 7;
+}
 
-        .logo img {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-        }
+.content h1 {
+    position: relative;
+    top: -145px;
+    font-size: 30px;
+    line-height: 1.8;
+    font-weight: bold;
+}
 
-        /* الكلام والزر */
-        .content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, 150px);
-            width: 100%;
-            padding: 0 15px;
-            text-align: center;
-            z-index: 7;
-        }
+.start-button {
+    display: inline-block;
+    margin-top: 45px;
+    width: 220px;
+    padding: 15px;
+    border-radius: 35px;
+    background: #20CFC5;
+    color: #000;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    transition: .3s;
+}
 
-        .content h1 {
-            font-size: 30px;
-            line-height: 1.8;
-            font-weight: bold;
-            text-shadow: 0 2px 10px rgba(0,0,0,.6);
-        }
+.start-button:hover {
+    background: #fff;
+    transform: scale(1.05);
+}
 
-        /* زر ابدأ الآن */
-        .start-button {
-            display: inline-block;
-            margin-top: 30px;
-            width: 220px;
-            padding: 15px;
-            border-radius: 35px;
-            background: #20CFC5;
-            color: #000;
-            text-decoration: none;
-            font-size: 20px;
-            font-weight: bold;
-            transition: .3s;
-        }
+@media (max-width: 600px) {
+    .logo {
+        width: 270px;
+        top: 30%;
+    }
 
-        .start-button:hover {
-            background: #17b8af;
-            transform: scale(1.05);
-        }
+    .weight {
+        width: 70px;
+        height: 70px;
+    }
 
-        @media (max-width: 600px) {
-            .logo {
-                top: 30%;
-                width: 270px;
-                max-width: 80%;
-            }
+    .content {
+        transform: translate(-50%, 150px);
+    }
 
-            .weight {
-                width: 65px;
-                height: 65px;
-            }
+    .content h1 {
+        top: -145px;
+        font-size: 25px;
+        line-height: 1.8;
+    }
 
-            .content {
-                transform: translate(-50%, 150px);
-            }
-
-            .content h1 {
-                font-size: 25px;
-            }
-
-            .start-button {
-                margin-top: 30px;
-            }
-
-            .weight:nth-child(5) {
-                left: 10%;
-                right: auto;
-            }
-        }
-    </style>
+    .start-button {
+        margin-top: 45px;
+        width: 220px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="background"></div>
+<div class="background"></div>
 
-    <div class="weights">
-        <img class="weight" src="./floating-dumbbell.png" alt="">
-        <img class="weight" src="./floating-weight-plate.png" alt="">
-        <img class="weight" src="./floating-cable-handle.png" alt="">
-        <img class="weight" src="./floating-kettlebell.png" alt="">
-        <img class="weight" src="./floating-pair-dumbbells.png" alt="">
-    </div>
+<img class="logo"
+src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png"
+alt="شعار الموقع">
 
-    <div class="logo">
-        <img
-            src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png"
-            alt="Body Exercise Logo"
-        >
-    </div>
+<img class="weight" src="./floating-dumbbell.png" alt="">
+<img class="weight" src="./floating-weight-plate.png" alt="">
+<img class="weight" src="./floating-cable-handle.png" alt="">
+<img class="weight" src="./floating-kettlebell.png" alt="">
+<img class="weight" src="./floating-pair-dumbbells.png" alt="">
 
-    <div class="content">
-        <h1>
-            أهلاً بك في عالم القوة
-            <br>
-            ابنِ جسمك.. واصنع قوتك
-        </h1>
+<div class="content">
+    <h1>
+        أهلاً بك في عالم القوة
+        <br>
+        ابنِ جسمك.. واصنع قوتك
+    </h1>
 
-        <a href="./login.html" class="start-button">
-            ابدأ الآن
-        </a>
-    </div>
+    <a href="./login.html" class="start-button">
+        ابدأ الآن
+    </a>
+</div>
 
 </body>
 </html>
