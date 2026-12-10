@@ -51,7 +51,7 @@ body {
     animation: float 4s ease-in-out infinite;
 }
 
-/* قبضة السحب الضيقة - أعلى الشمال */
+/* قبضة السحب الضيقة */
 .v-grip {
     top: 18%;
     left: 12%;
@@ -59,9 +59,9 @@ body {
     height: 75px;
 }
 
-/* حبل الكابل - أعلى اليمين */
+/* حبل الكابل - مرفوع 20px */
 .rope {
-    top: 17%;
+    top: calc(17% - 20px);
     right: 12%;
     width: 65px;
     height: 85px;
@@ -189,15 +189,15 @@ body {
         height: 63px;
     }
 
-    /* حبل الكابل */
+    /* حبل الكابل - مرفوع 20px */
     .rope {
         width: 55px;
         height: 75px;
-        top: 17%;
+        top: calc(17% - 20px);
         right: 12%;
     }
 
-    /* تحريك الكابل ناحية الشمال */
+    /* مقبض الكابل */
     .cable {
         left: 5%;
     }
@@ -278,5 +278,4 @@ alt="زوج دمبل">
 </div>
 
 </body>
-    </html>
-    
+</html>
