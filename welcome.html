@@ -51,12 +51,21 @@ body {
     animation: float 4s ease-in-out infinite;
 }
 
-/* قبضة السحب الضيقة */
+/* قبضة السحب الضيقة - أعلى الشمال */
 .v-grip {
     top: 18%;
     left: 12%;
     width: 75px;
     height: 75px;
+}
+
+/* حبل الكابل - أعلى اليمين */
+.rope {
+    top: 17%;
+    right: 12%;
+    width: 65px;
+    height: 85px;
+    animation-delay: .3s;
 }
 
 /* قرص الوزن */
@@ -163,6 +172,7 @@ body {
 }
 
 @media (max-width: 600px) {
+
     .logo {
         width: 270px;
         top: 30%;
@@ -173,10 +183,18 @@ body {
         height: 55px;
     }
 
-    /* تكبير القبضة على الموبايل */
+    /* قبضة السحب */
     .v-grip {
         width: 63px;
         height: 63px;
+    }
+
+    /* حبل الكابل */
+    .rope {
+        width: 55px;
+        height: 75px;
+        top: 17%;
+        right: 12%;
     }
 
     /* تحريك الكابل ناحية الشمال */
@@ -220,6 +238,11 @@ alt="شعار الموقع">
 src="./قبضة-ضيقة-فقط.png"
 alt="قبضة سحب ضيقة">
 
+<!-- حبل الكابل -->
+<img class="weight rope"
+src="./floating-rope.png"
+alt="حبل كابل">
+
 <!-- قرص الوزن -->
 <img class="weight plate"
 src="./floating-weight-plate.png"
@@ -255,5 +278,5 @@ alt="زوج دمبل">
 </div>
 
 </body>
-        </html>
-        
+    </html>
+    
