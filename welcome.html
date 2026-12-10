@@ -52,34 +52,36 @@ body {
 }
 
 /* قبضة السحب الضيقة */
-.weight:nth-of-type(2) {
+.v-grip {
     top: 18%;
     left: 12%;
+    width: 75px;
+    height: 75px;
 }
 
 /* قرص الوزن */
-.weight:nth-of-type(3) {
+.plate {
     top: 35%;
     right: 10%;
     animation-delay: .5s;
 }
 
 /* مقبض الكابل */
-.weight:nth-of-type(4) {
+.cable {
     top: 55%;
-    left: 8%;
+    left: 5%;
     animation-delay: 1s;
 }
 
 /* الكيتل بيل */
-.weight:nth-of-type(5) {
+.kettlebell {
     top: 65%;
     right: 12%;
     animation-delay: 1.5s;
 }
 
 /* زوج الدمبل */
-.weight:nth-of-type(6) {
+.dumbbells {
     top: 42%;
     left: 10%;
     right: auto;
@@ -111,7 +113,7 @@ body {
     position: relative;
     top: -145px;
     font-size: 24px;
-    line-height: 2;
+    line-height: 1.8;
     font-weight: bold;
     font-style: italic;
     transform: skewX(-5deg);
@@ -171,6 +173,17 @@ body {
         height: 55px;
     }
 
+    /* تكبير القبضة على الموبايل */
+    .v-grip {
+        width: 63px;
+        height: 63px;
+    }
+
+    /* تحريك الكابل ناحية الشمال */
+    .cable {
+        left: 5%;
+    }
+
     .content {
         transform: translate(-50%, 150px);
     }
@@ -178,7 +191,7 @@ body {
     .content h1 {
         top: -145px;
         font-size: 20px;
-        line-height: 2.2;
+        line-height: 2;
         white-space: nowrap;
     }
 
@@ -202,14 +215,30 @@ body {
 src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png"
 alt="شعار الموقع">
 
-<!-- قبضة السحب الضيقة بدل الدمبل العلوي -->
-<img class="weight" src="./قبضة-ضيقة-فقط.png" alt="قبضة سحب ضيقة">
+<!-- قبضة السحب الضيقة -->
+<img class="weight v-grip"
+src="./قبضة-ضيقة-فقط.png"
+alt="قبضة سحب ضيقة">
 
-<!-- باقي الأوزان -->
-<img class="weight" src="./floating-weight-plate.png" alt="">
-<img class="weight" src="./floating-cable-handle.png" alt="">
-<img class="weight" src="./floating-kettlebell.png" alt="">
-<img class="weight" src="./floating-pair-dumbbells.png" alt="">
+<!-- قرص الوزن -->
+<img class="weight plate"
+src="./floating-weight-plate.png"
+alt="قرص وزن">
+
+<!-- مقبض الكابل -->
+<img class="weight cable"
+src="./floating-cable-handle.png"
+alt="مقبض كابل">
+
+<!-- الكيتل بيل -->
+<img class="weight kettlebell"
+src="./floating-kettlebell.png"
+alt="كيتل بيل">
+
+<!-- زوج الدمبل -->
+<img class="weight dumbbells"
+src="./floating-pair-dumbbells.png"
+alt="زوج دمبل">
 
 <div class="content">
 
@@ -226,4 +255,5 @@ alt="شعار الموقع">
 </div>
 
 </body>
-</html>
+        </html>
+        
