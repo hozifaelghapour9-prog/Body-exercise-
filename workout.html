@@ -1,313 +1,391 @@
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="en" dir="ltr">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Body Exercise</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e13">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <title>BODY exercise | WORKOUT</title>
 
-        body {
-            min-height: 100vh;
-            min-height: 100svh;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
-            background: #000;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+  <link rel="stylesheet" href="./style.css">
 
-        /* خلفية الجيم */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: -5px;
-            background: url("./IMG_٢٠٢٦١٢٠٧_٠٠٤٦٣٧.jpg")
-                center center / cover no-repeat;
-            filter: blur(3px) brightness(.55);
-            z-index: -2;
-        }
+  <style>
+    body {
+      margin: 0;
+      background: #0b0e13;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+    }
 
-        /* طبقة التعتيم */
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, .25);
-            z-index: -1;
-        }
+    .workout-main {
+      width: 100%;
+      padding: 15px;
+      padding-bottom: 100px;
+      box-sizing: border-box;
+    }
 
-        /* شعار الموقع */
-        .brand-name {
-            position: absolute;
-            top: 2%;
-            left: 50%;
-            transform: translateX(-50%) skewX(-12deg);
-            direction: ltr;
+    /* Workout Hero */
+    .workout-hero {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #151c25;
+      border: 1px solid #30363e;
+    }
 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0;
+    .workout-hero img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
 
-            white-space: nowrap;
-            font-size: clamp(35px, 10vw, 58px);
-            font-weight: 1000;
-            font-style: italic;
-            line-height: .88;
-            letter-spacing: 2px;
+    .workout-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+    }
 
-            text-shadow:
-                0 3px 3px rgba(0, 0, 0, .9),
-                0 5px 12px rgba(0, 0, 0, .7);
+    .workout-intro {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      transform: translateY(18px);
+    }
 
-            z-index: 5;
-        }
+    .workout-intro p {
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(22px, 5.5vw, 30px);
+      font-weight: 900;
+      line-height: 1.5;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
 
-        .brand-body {
-            color: #fff;
-        }
+    /* Exercises Entry */
+    .exercises-entry {
+      margin-top: 22px;
+      width: 100%;
+    }
 
-        .brand-exercise {
-            color: #20CFC5;
-            font-size: .88em;
-        }
+    .exercises-entry button {
+      width: 100%;
+      min-height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: #151c25;
+      border: 1px solid #30363e;
+      border-radius: 15px;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
 
-        /* الأوزان العائمة */
-        .weight {
-            position: absolute;
-            height: auto;
-            object-fit: contain;
-            pointer-events: none;
-            user-select: none;
-            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .5));
-        }
+    .exercises-entry button svg {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: #b7e0d2;
+      stroke-width: 2;
+      transition: transform 0.2s ease;
+    }
 
-        .dumbbell {
-            width: 21%;
-            top: 9%;
-            left: 5%;
-            animation: float1 5s ease-in-out infinite;
-        }
+    .exercises-entry button[aria-expanded="true"] svg {
+      transform: rotate(90deg);
+    }
 
-        .plate {
-            width: 17%;
-            top: 17%;
-            right: 8%;
-            animation: float2 6s ease-in-out infinite;
-        }
+    /* Exercises Section */
+    .exercises-section {
+      display: none;
+      margin-top: 25px;
+      padding: 20px;
+      background: #151c25;
+      border: 1px solid #30363e;
+      border-radius: 18px;
+    }
 
-        .cable {
-            width: 17%;
-            top: 29%;
-            right: 3%;
-            animation: float3 5.5s ease-in-out infinite;
-        }
+    .exercises-section.active {
+      display: block;
+    }
 
-        .kettlebell {
-            width: 17%;
-            top: 32%;
-            left: 3%;
-            animation: float4 6.5s ease-in-out infinite;
-        }
+    .exercises-section h2 {
+      margin: 0 0 20px;
+      color: #b7e0d2;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
 
-        .pair {
-            width: 24%;
-            bottom: 13%;
-            left: 5%;
-            animation: float6 5.8s ease-in-out infinite;
-        }
+    /* Exercises List */
+    #workoutExerciseList {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      width: 100%;
+    }
 
-        /* حركات الأوزان */
-        @keyframes float1 {
-            0%, 100% {
-                transform: translateY(0) rotate(-5deg);
-            }
-            50% {
-                transform: translateY(-18px) rotate(5deg);
-            }
-        }
+    #workoutExerciseList .exercise-card {
+      width: 100%;
+      overflow: hidden;
+      box-sizing: border-box;
+      background: #0b0e13;
+      border: 1px solid #30363e;
+      border-radius: 15px;
+    }
 
-        @keyframes float2 {
-            0%, 100% {
-                transform: translateY(0) rotate(5deg);
-            }
-            50% {
-                transform: translateY(16px) rotate(-5deg);
-            }
-        }
+    #workoutExerciseList .exercise-image img {
+      display: block;
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+    }
 
-        @keyframes float3 {
-            0%, 100% {
-                transform: translateY(0) rotate(-4deg);
-            }
-            50% {
-                transform: translateY(-15px) rotate(4deg);
-            }
-        }
+    #workoutExerciseList .exercise-info {
+      padding: 16px;
+    }
 
-        @keyframes float4 {
-            0%, 100% {
-                transform: translateY(0) rotate(4deg);
-            }
-            50% {
-                transform: translateY(18px) rotate(-4deg);
-            }
-        }
+    #workoutExerciseList .exercise-info h3 {
+      margin: 0 0 12px;
+      color: #b7e0d2;
+      font-size: 21px;
+    }
 
-        @keyframes float6 {
-            0%, 100% {
-                transform: translateY(0) rotate(-4deg);
-            }
-            50% {
-                transform: translateY(-16px) rotate(4deg);
-            }
-        }
+    #workoutExerciseList .exercise-info p {
+      color: #d0d0d0;
+      line-height: 1.7;
+    }
 
-        /* المحتوى الرئيسي */
-        .content {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            padding: 20px;
-            text-align: center;
+    #workoutExerciseList .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 25px;
-        }
+    #workoutExerciseList .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      background: #151c25;
+      border: 1px solid #30363e;
+      border-radius: 20px;
+      color: #b7e0d2;
+      font-size: 12px;
+    }
 
-        .welcome-text {
-            color: #fff;
-            font-size: clamp(25px, 5vw, 38px);
-            font-weight: 900;
-            line-height: 1.8;
-            text-shadow: 0 3px 12px rgba(0, 0, 0, .9);
-        }
+    /* Exercise Video */
+    #workoutExerciseList video {
+      display: block;
+      width: 100%;
+      max-height: 420px;
+      margin-top: 16px;
+      border-radius: 12px;
+      background: #000000;
+      object-fit: contain;
+    }
 
-        /* زر ابدأ الآن */
-        .start-button {
-            display: inline-block;
-            width: 220px;
-            padding: 15px 20px;
+    .workout-loading,
+    .workout-empty,
+    .workout-error {
+      padding: 20px;
+      text-align: center;
+      color: #b7e0d2;
+      line-height: 1.7;
+    }
 
-            background: #20CFC5;
-            color: #062b29;
-            text-decoration: none;
-            border: none;
-            border-radius: 12px;
+    @media (min-width: 700px) {
+      #workoutExerciseList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
 
-            font-size: 20px;
-            font-weight: 900;
+    @media (max-width: 480px) {
+      .workout-hero {
+        height: 220px;
+      }
 
-            box-shadow: 0 5px 18px rgba(0, 0, 0, .35);
-            transition: .3s ease;
-        }
+      .exercises-section {
+        padding: 15px;
+      }
+    }
+  </style>
 
-        .start-button:hover {
-            background: #fff;
-            transform: scale(1.05);
-        }
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-        /* إعدادات الموبايل */
-        @media (max-width: 480px) {
-            .brand-name {
-                top: 2%;
-                font-size: 38px;
-                letter-spacing: 1px;
-                transform: translateX(-50%) skewX(-12deg);
-            }
-
-            .dumbbell {
-                width: 22%;
-                top: 9%;
-                left: 5%;
-            }
-
-            .plate {
-                width: 18%;
-                top: 17%;
-                right: 8%;
-            }
-
-            .cable {
-                width: 17%;
-                top: 29%;
-                right: 3%;
-            }
-
-            .kettlebell {
-                width: 18%;
-                top: 32%;
-                left: 3%;
-            }
-
-            .pair {
-                width: 25%;
-                bottom: 13%;
-                left: 5%;
-            }
-
-            .welcome-text {
-                font-size: 25px;
-            }
-
-            .start-button {
-                font-size: 18px;
-            }
-        }
-    </style>
+  <!-- Main JavaScript -->
+  <script defer src="./app.js"></script>
 </head>
 
-<body>
+<body data-page="workout">
 
-    <!-- شعار الموقع -->
-    <div class="brand-name">
-        <span class="brand-body">BODY</span>
-        <span class="brand-exercise">EXERCISE</span>
+  <main class="workout-main">
+
+    <!-- Workout Hero -->
+    <section class="workout-hero">
+
+      <img
+        src="./body-exersice-gym-exact.jpg"
+        alt="Dark professional gym interior"
+      >
+
+      <div class="workout-intro">
+        <p>
+          Your only competition is<br>
+          who you were yesterday
+        </p>
+      </div>
+
+    </section>
+
+    <!-- Exercises Entry -->
+    <div class="exercises-entry">
+
+      <button
+        type="button"
+        id="exercisesToggle"
+        aria-expanded="false"
+        aria-controls="exercisesSection"
+      >
+
+        <span>EXERCISES</span>
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+
+      </button>
+
     </div>
 
-    <!-- الأوزان العائمة -->
-    <img src="./floating-dumbbell.png"
-         class="weight dumbbell" alt="Dumbbell">
+    <!-- Exercises Section -->
+    <section
+      class="exercises-section"
+      id="exercisesSection"
+      aria-label="Exercises"
+    >
 
-    <img src="./floating-weight-plate.png"
-         class="weight plate" alt="Weight Plate">
+      <h2>EXERCISES</h2>
 
-    <img src="./floating-cable-handle.png"
-         class="weight cable" alt="Cable Handle">
+      <!-- Exercises loaded from Supabase -->
+      <div id="workoutExerciseList">
 
-    <img src="./floating-kettlebell.png"
-         class="weight kettlebell" alt="Kettlebell">
+        <p class="workout-loading">
+          Loading exercises...
+        </p>
 
-    <img src="./floating-pair-dumbbells.png"
-         class="weight pair" alt="Pair of Dumbbells">
+      </div>
 
-    <!-- النص والزر -->
-    <main class="content">
+    </section>
 
-        <h1 class="welcome-text">
-            أهلاً بك في عالم القوة
-            <br>
-            ابنِ جسمك.. واصنع قوتك
-        </h1>
+  </main>
 
-        <a href="./login.html" class="start-button">
-            ابدأ الآن
-        </a>
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Main navigation">
 
-    </main>
+    <!-- Progress -->
+    <a
+      class="bottom-nav-item"
+      href="./progress.html"
+      aria-label="Progress"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 3v18h18"></path>
+        <path d="m7 14 4-4 4 4 6-7"></path>
+      </svg>
+      <span>Progress</span>
+    </a>
+
+    <!-- Profile -->
+    <a
+      class="bottom-nav-item"
+      href="./profile.html"
+      aria-label="Profile"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+      </svg>
+      <span>Profile</span>
+    </a>
+
+    <!-- Workouts -->
+    <a
+      class="bottom-nav-item active"
+      href="./workout.html"
+      aria-label="Workouts"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9v6"></path>
+        <path d="M6 7v10"></path>
+        <path d="M18 7v10"></path>
+        <path d="M21 9v6"></path>
+        <path d="M6 12h12"></path>
+      </svg>
+      <span>Workouts</span>
+    </a>
+
+    <!-- Home -->
+    <a
+      class="bottom-nav-item"
+      href="./index.html"
+      aria-label="Home"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m3 10 9-7 9 7"></path>
+        <path d="M5 9v12h14V9"></path>
+        <path d="M9 21v-7h6v7"></path>
+      </svg>
+      <span>Home</span>
+    </a>
+
+  </nav>
+
+  <!-- Exercises Toggle -->
+  <script>
+    const exercisesToggle =
+      document.getElementById("exercisesToggle");
+
+    const exercisesSection =
+      document.getElementById("exercisesSection");
+
+    exercisesToggle.addEventListener("click", function () {
+
+      const isOpen =
+        exercisesSection.classList.toggle("active");
+
+      exercisesToggle.setAttribute(
+        "aria-expanded",
+        isOpen
+      );
+
+      if (isOpen) {
+        exercisesSection.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+
+    });
+  </script>
 
 </body>
-</html>
+    </html>
+    
