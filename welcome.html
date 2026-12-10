@@ -42,6 +42,19 @@ body {
     z-index: 5;
 }
 
+/* صورة المميزات تحت اللوجو */
+.features-strip {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96%;
+    max-width: 560px;
+    height: auto;
+    object-fit: contain;
+    z-index: 8;
+}
+
 .weight {
     position: absolute;
     width: 65px;
@@ -59,7 +72,7 @@ body {
     height: 75px;
 }
 
-/* حبل الكابل - مرفوع 40px */
+/* حبل الكابل */
 .rope {
     top: calc(17% - 40px);
     right: 12%;
@@ -114,12 +127,12 @@ body {
     width: 100%;
     padding: 0 15px;
     text-align: center;
-    z-index: 7;
+    z-index: 9;
 }
 
 .content h1 {
     position: relative;
-    top: -145px;
+    top: -80px;
     font-size: 24px;
     line-height: 1.8;
     font-weight: bold;
@@ -170,6 +183,11 @@ body {
         top: 30%;
     }
 
+    .features-strip {
+        top: 42%;
+        width: 96%;
+    }
+
     .weight {
         width: 55px;
         height: 55px;
@@ -180,7 +198,6 @@ body {
         height: 63px;
     }
 
-    /* الحبل مرفوع 40px على الموبايل */
     .rope {
         width: 55px;
         height: 75px;
@@ -197,7 +214,7 @@ body {
     }
 
     .content h1 {
-        top: -145px;
+        top: -80px;
         font-size: 20px;
         line-height: 2;
         white-space: nowrap;
@@ -219,10 +236,18 @@ body {
 
 <div class="background"></div>
 
+<!-- اللوجو -->
 <img class="logo"
 src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png"
 alt="شعار الموقع">
 
+<!-- المميزات الثلاثة تحت BODY EXERCISE -->
+<img
+class="features-strip"
+src="./features-transparent.png"
+alt="تمارين متنوعة، برامج تدريب منظمة، متابعة تقدمك">
+
+<!-- أدوات الجيم المتحركة -->
 <img class="weight v-grip"
 src="./قبضة-ضيقة-فقط.png"
 alt="قبضة سحب ضيقة">
@@ -247,7 +272,9 @@ alt="كيتل بيل">
 src="./floating-pair-dumbbells.png"
 alt="زوج دمبل">
 
+<!-- الكلام وزر البداية -->
 <div class="content">
+
     <h1>
         ابدأ رحلتك نحو جسم أقوى
         <br>
@@ -257,7 +284,9 @@ alt="زوج دمبل">
     <a href="./login.html" class="start-button">
         ابدأ الآن
     </a>
+
 </div>
 
 </body>
-</html>
+    </html>
+    
