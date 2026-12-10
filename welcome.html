@@ -32,10 +32,10 @@ body {
     z-index: 1;
 }
 
-/* شعار BODY EXERCISE */
+/* شعار BODY EXERCISE - مرفوع لفوق */
 .logo {
     position: absolute;
-    top: 26%;
+    top: 23%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 300px;
@@ -43,7 +43,7 @@ body {
     z-index: 5;
 }
 
-/* المميزات الثلاثة */
+/* الخانات الثلاثة */
 .features-strip {
     position: absolute;
     top: 42%;
@@ -56,16 +56,18 @@ body {
     z-index: 8;
 }
 
-/* أدوات الجيم */
+/* الأوزان - أمام كل العناصر */
 .weight {
     position: absolute;
     width: 65px;
     height: 65px;
     object-fit: contain;
-    z-index: 6;
+    z-index: 20;
     animation: float 4s ease-in-out infinite;
+    pointer-events: none;
 }
 
+/* قبضة السحب الضيقة */
 .v-grip {
     top: 18%;
     left: 12%;
@@ -73,6 +75,7 @@ body {
     height: 75px;
 }
 
+/* حبل الكابل */
 .rope {
     top: calc(17% - 40px);
     right: 12%;
@@ -81,24 +84,28 @@ body {
     animation-delay: .3s;
 }
 
+/* قرص الوزن */
 .plate {
     top: 35%;
     right: 10%;
     animation-delay: .5s;
 }
 
+/* مقبض الكابل */
 .cable {
     top: 55%;
     left: 5%;
     animation-delay: 1s;
 }
 
+/* الكيتل بيل */
 .kettlebell {
     top: 65%;
     right: 12%;
     animation-delay: 1.5s;
 }
 
+/* زوج الدمبل */
 .dumbbells {
     top: 42%;
     left: 10%;
@@ -181,7 +188,7 @@ body {
 
     .logo {
         width: 270px;
-        top: 26%;
+        top: 23%;
     }
 
     .features-strip {
@@ -192,6 +199,7 @@ body {
     .weight {
         width: 55px;
         height: 55px;
+        z-index: 20;
     }
 
     .v-grip {
@@ -243,13 +251,13 @@ body {
     src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png"
     alt="شعار BODY EXERCISE">
 
-<!-- صورة المميزات بالاسم الجديد -->
+<!-- الخانات الثلاثة -->
 <img
     class="features-strip"
     src="./features-no-turquoise-text-outline.png"
     alt="تمارين متنوعة، برامج تدريب منظمة، متابعة تقدمك">
 
-<!-- أدوات الجيم المتحركة -->
+<!-- أدوات الجيم -->
 <img
     class="weight v-grip"
     src="./قبضة-ضيقة-فقط.png"
