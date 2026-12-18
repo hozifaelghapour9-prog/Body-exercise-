@@ -32,6 +32,7 @@ body {
     z-index: 1;
 }
 
+/* الشعار */
 .logo {
     position: absolute;
     top: 27%;
@@ -42,19 +43,49 @@ body {
     z-index: 5;
 }
 
-.features {
+/* الخانات والكلام تحتها */
+.features-container {
     position: absolute;
     top: 48%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 88%;
     max-width: 600px;
-    height: auto;
-    object-fit: contain;
     z-index: 6;
 }
 
-/* تصغير جميع الأوزان */
+.features {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* أسماء الخانات */
+.feature-labels {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    direction: ltr;
+    gap: 4px;
+    margin-top: -2px;
+    text-align: center;
+}
+
+.feature-labels span {
+    flex: 1;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    white-space: nowrap;
+    direction: rtl;
+    text-shadow:
+        0 2px 5px #000,
+        0 0 5px #000;
+}
+
+/* الأوزان */
 .weight {
     position: absolute;
     width: 48px;
@@ -64,6 +95,7 @@ body {
     animation: float 4s ease-in-out infinite;
 }
 
+/* قبضة السحب */
 .v-grip {
     top: 18%;
     left: 12%;
@@ -71,6 +103,7 @@ body {
     height: 55px;
 }
 
+/* حبل الكابل */
 .rope {
     top: calc(17% - 40px);
     right: 12%;
@@ -79,25 +112,28 @@ body {
     animation-delay: .3s;
 }
 
+/* قرص الوزن */
 .plate {
     top: 35%;
     right: 10%;
     animation-delay: .5s;
 }
 
+/* مقبض الكابل */
 .cable {
     top: 62%;
     left: 5%;
     animation-delay: 1s;
 }
 
+/* الكيتل بيل */
 .kettlebell {
     top: 62%;
     right: 12%;
     animation-delay: 1.5s;
 }
 
-/* الدمبل أصغر ومرفوع لأعلى */
+/* الدمبل أصغر ومرفوع */
 .dumbbells {
     top: 48%;
     left: 10%;
@@ -111,11 +147,13 @@ body {
     0%, 100% {
         transform: translateY(0) rotate(0deg);
     }
+
     50% {
         transform: translateY(-10px) rotate(5deg);
     }
 }
 
+/* الكلام والزر */
 .content {
     position: absolute;
     top: 68%;
@@ -135,6 +173,7 @@ body {
     text-shadow: 0 0 12px rgba(255,255,255,.35);
 }
 
+/* زر ابدأ الآن */
 .start-button {
     display: flex;
     align-items: center;
@@ -151,12 +190,14 @@ body {
     text-align: center;
     font-size: 28px;
     font-weight: bold;
+
     box-shadow:
         0 0 10px #20CFC5,
         0 0 25px rgba(32,207,197,.8),
         0 0 45px rgba(32,207,197,.35),
         inset 0 2px 8px rgba(255,255,255,.4),
         inset 0 -5px 10px rgba(0,0,0,.15);
+
     transition: .3s;
 }
 
@@ -168,19 +209,29 @@ body {
     transform: scale(1.02);
 }
 
+/* إعدادات الموبايل */
 @media (max-width: 600px) {
+
     .logo {
         width: 270px;
         top: 27%;
     }
 
-    .features {
+    .features-container {
         width: 88%;
         top: 48%;
         max-width: none;
     }
 
-    /* الأوزان أصغر على الموبايل */
+    .feature-labels {
+        gap: 3px;
+        margin-top: -2px;
+    }
+
+    .feature-labels span {
+        font-size: 14px;
+    }
+
     .weight {
         width: 40px;
         height: 40px;
@@ -213,7 +264,6 @@ body {
         right: 12%;
     }
 
-    /* الدمبل مرفوع ومصغر */
     .dumbbells {
         top: 48%;
         left: 10%;
@@ -248,18 +298,32 @@ body {
 
 <div class="background"></div>
 
+<!-- الشعار -->
 <img
     class="logo"
     src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png"
     alt="BODY EXERCISE"
 >
 
-<img
-    class="features"
-    src="./features-panels-no-labels(1).png"
-    alt="تمارين متنوعة وبرامج تدريب ومتابعة التقدم"
->
+<!-- الخانات الثلاثة بدون كلام داخل الصورة -->
+<div class="features-container">
 
+    <img
+        class="features"
+        src="./features-panels-no-labels(1).png"
+        alt="الخانات الثلاثة"
+    >
+
+    <!-- الكلام تحت كل خانة -->
+    <div class="feature-labels">
+        <span>متابعة تقدمك</span>
+        <span>برامج تدريب منظمة</span>
+        <span>تمارين متنوعة</span>
+    </div>
+
+</div>
+
+<!-- الأوزان -->
 <img
     class="weight v-grip"
     src="./قبضة-ضيقة-فقط.png"
@@ -296,7 +360,9 @@ body {
     alt="زوج دمبل"
 >
 
+<!-- الكلام والزر -->
 <div class="content">
+
     <h1>
         ابدأ رحلتك نحو جسم أقوى
         <br>
@@ -306,6 +372,7 @@ body {
     <a href="./login.html" class="start-button">
         ابدأ الآن
     </a>
+
 </div>
 
 </body>
