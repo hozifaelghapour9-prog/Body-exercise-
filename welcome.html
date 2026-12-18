@@ -44,20 +44,20 @@ body {
     z-index: 5;
 }
 
-/* الخانات الثلاثة */
+/* الخانات الثلاثة - أصغر شوية */
 .features-strip {
     position: absolute;
     top: 42%;
     left: 50%;
     transform: translateX(-50%);
-    width: 80%;
-    max-width: 440px;
+    width: 88%;
+    max-width: 510px;
     height: auto;
     object-fit: contain;
     z-index: 8;
 }
 
-/* الأوزان */
+/* الأوزان أمام الخانات والكلام */
 .weight {
     position: absolute;
     width: 65px;
@@ -92,16 +92,16 @@ body {
     animation-delay: .5s;
 }
 
-/* مقبض الكابل - نازل شوية */
+/* مقبض الكابل */
 .cable {
-    top: 59%;
+    top: 55%;
     left: 5%;
     animation-delay: 1s;
 }
 
-/* الكيتل بيل - مرفوع 6 درجات */
+/* الكيتل بيل */
 .kettlebell {
-    top: 59%;
+    top: 65%;
     right: 12%;
     animation-delay: 1.5s;
 }
@@ -125,7 +125,7 @@ body {
     }
 }
 
-/* النص وزر البداية */
+/* الكلام وزر البداية */
 .content {
     position: absolute;
     top: 50%;
@@ -185,7 +185,7 @@ body {
     transform: scale(1.02);
 }
 
-/* إعدادات الموبايل */
+/* تنسيق الموبايل */
 @media (max-width: 600px) {
 
     .logo {
@@ -195,8 +195,8 @@ body {
 
     .features-strip {
         top: 42%;
-        width: 80%;
-        max-width: 440px;
+        width: 88%;
+        max-width: none;
     }
 
     .weight {
@@ -217,24 +217,8 @@ body {
         right: 12%;
     }
 
-    .plate {
-        top: 35%;
-        right: 10%;
-    }
-
     .cable {
-        top: 59%;
         left: 5%;
-    }
-
-    .kettlebell {
-        top: 59%;
-        right: 12%;
-    }
-
-    .dumbbells {
-        top: 42%;
-        left: 10%;
     }
 
     .content {
@@ -264,7 +248,7 @@ body {
 
 <div class="background"></div>
 
-<!-- الشعار -->
+<!-- شعار الموقع -->
 <img
     class="logo"
     src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png"
@@ -273,46 +257,41 @@ body {
 <!-- الخانات الثلاثة -->
 <img
     class="features-strip"
-    src="./features-no-turquoise-text-outline.png"
+    src="./features-no-turquoise-text-outline(1).png"
     alt="تمارين متنوعة، برامج تدريب منظمة، متابعة تقدمك">
 
-<!-- قبضة السحب -->
+<!-- أدوات الجيم -->
 <img
     class="weight v-grip"
     src="./قبضة-ضيقة-فقط.png"
     alt="قبضة سحب ضيقة">
 
-<!-- حبل الكابل -->
 <img
     class="weight rope"
     src="./floating-rope.png"
     alt="حبل كابل">
 
-<!-- قرص الوزن -->
 <img
     class="weight plate"
     src="./floating-weight-plate.png"
     alt="قرص وزن">
 
-<!-- مقبض الكابل -->
 <img
     class="weight cable"
     src="./floating-cable-handle.png"
     alt="مقبض كابل">
 
-<!-- الكيتل بيل -->
 <img
     class="weight kettlebell"
     src="./floating-kettlebell.png"
     alt="كيتل بيل">
 
-<!-- الدمبل -->
 <img
     class="weight dumbbells"
     src="./floating-pair-dumbbells.png"
     alt="زوج دمبل">
 
-<!-- النص وزر البداية -->
+<!-- الكلام وزر البداية -->
 <div class="content">
 
     <h1>
