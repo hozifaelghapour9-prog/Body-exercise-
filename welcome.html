@@ -43,8 +43,8 @@ body {
     z-index: 5;
 }
 
-/* الخانات الثلاثة */
-.features-container {
+/* مجموعة الخانات */
+.features-area {
     position: absolute;
     top: 48%;
     left: 50%;
@@ -54,6 +54,7 @@ body {
     z-index: 6;
 }
 
+/* صورة الخانات بدون كلام */
 .features {
     display: block;
     width: 100%;
@@ -61,54 +62,52 @@ body {
     object-fit: contain;
 }
 
-/* الكلام تحت الخانات */
+/* الكلام تحت كل خانة */
 .feature-labels {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    direction: rtl;
+    gap: 8px;
     width: 100%;
-    direction: ltr;
-    gap: 4px;
-    margin-top: -2px;
+    margin-top: 10px;
     text-align: center;
 }
 
-.feature-labels span {
-    flex: 1;
-    color: white;
-    font-size: 19px;
+.feature-label {
+    font-size: 18px;
     font-weight: bold;
+    line-height: 1.5;
     white-space: nowrap;
-    direction: rtl;
+    color: #fff;
     text-shadow:
-        0 2px 5px #000,
-        0 0 5px #000;
+        0 2px 4px #000,
+        0 0 8px rgba(255,255,255,.25);
 }
 
 /* الأوزان */
 .weight {
     position: absolute;
-    width: 48px;
-    height: 48px;
+    width: 65px;
+    height: 65px;
     object-fit: contain;
     z-index: 9;
     animation: float 4s ease-in-out infinite;
 }
 
-/* قبضة السحب */
+/* قبضة السحب الضيقة */
 .v-grip {
     top: 18%;
     left: 12%;
-    width: 55px;
-    height: 55px;
+    width: 75px;
+    height: 75px;
 }
 
 /* حبل الكابل */
 .rope {
     top: calc(17% - 40px);
     right: 12%;
-    width: 48px;
-    height: 65px;
+    width: 65px;
+    height: 85px;
     animation-delay: .3s;
 }
 
@@ -133,13 +132,11 @@ body {
     animation-delay: 1.5s;
 }
 
-/* الدمبل */
+/* زوج الدمبل */
 .dumbbells {
-    top: 48%;
+    top: 51%;
     left: 10%;
     right: auto;
-    width: 43px;
-    height: 43px;
     animation-delay: 2s;
 }
 
@@ -149,7 +146,7 @@ body {
     }
 
     50% {
-        transform: translateY(-10px) rotate(5deg);
+        transform: translateY(-15px) rotate(5deg);
     }
 }
 
@@ -217,43 +214,37 @@ body {
         top: 27%;
     }
 
-    .features-container {
+    .features-area {
         width: 88%;
         top: 48%;
         max-width: none;
     }
 
     .feature-labels {
-        gap: 3px;
-        margin-top: -2px;
+        gap: 5px;
+        margin-top: 12px;
     }
 
-    /* تكبير أسماء الخانات */
-    .feature-labels span {
-        font-size: 17px;
-        font-weight: bold;
+    .feature-label {
+        font-size: 16px;
+        line-height: 1.5;
     }
 
     .weight {
-        width: 40px;
-        height: 40px;
+        width: 55px;
+        height: 55px;
     }
 
     .v-grip {
-        width: 48px;
-        height: 48px;
+        width: 63px;
+        height: 63px;
     }
 
     .rope {
-        width: 43px;
-        height: 58px;
+        width: 55px;
+        height: 75px;
         top: calc(17% - 40px);
         right: 12%;
-    }
-
-    .plate {
-        top: 35%;
-        right: 10%;
     }
 
     .cable {
@@ -261,16 +252,14 @@ body {
         top: 62%;
     }
 
+    .dumbbells {
+        top: 51%;
+        left: 10%;
+    }
+
     .kettlebell {
         top: 62%;
         right: 12%;
-    }
-
-    .dumbbells {
-        top: 48%;
-        left: 10%;
-        width: 36px;
-        height: 36px;
     }
 
     .content {
@@ -307,22 +296,30 @@ body {
     alt="BODY EXERCISE"
 >
 
-<!-- الخانات الثلاثة -->
-<div class="features-container">
+<!-- الخانات الثلاثة والكلام أسفلها -->
+<div class="features-area">
 
     <img
         class="features"
         src="./features-panels-no-labels(1).png"
-        alt="الخانات الثلاثة"
+        alt="مميزات الموقع"
     >
 
-    <!-- أسماء الخانات -->
     <div class="feature-labels">
-        <span>متابعة تقدمك</span>
-        <span>برامج تدريب منظمة</span>
-        <span>تمارين متنوعة</span>
-    </div>
 
+        <div class="feature-label">
+            تمارين متنوعة
+        </div>
+
+        <div class="feature-label">
+            برامج تدريب منظمة
+        </div>
+
+        <div class="feature-label">
+            متابعة تقدمك
+        </div>
+
+    </div>
 </div>
 
 <!-- الأوزان -->
