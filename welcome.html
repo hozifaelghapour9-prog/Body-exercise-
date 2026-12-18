@@ -43,17 +43,46 @@ body {
     z-index: 5;
 }
 
-/* الخانات الثلاثة */
-.features {
+/* الخانات الثلاثة والكلام */
+.features-wrap {
     position: absolute;
     top: 48%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 82%;
-    max-width: 560px;
+    width: 88%;
+    max-width: 600px;
+    z-index: 6;
+}
+
+/* صورة الخانات بدون الكلام */
+.features {
+    display: block;
+    width: 100%;
     height: auto;
     object-fit: contain;
-    z-index: 6;
+}
+
+/* الكلام أسفل كل خانة */
+.feature-labels {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    text-align: center;
+    gap: 3px;
+    margin-top: 5px;
+}
+
+.feature-label {
+    direction: rtl;
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-shadow:
+        0 2px 3px #000,
+        0 0 7px rgba(32,207,197,.65);
 }
 
 /* الأوزان */
@@ -104,9 +133,9 @@ body {
     animation-delay: 1.5s;
 }
 
-/* زوج الدمبل - مرفوع قليلاً */
+/* زوج الدمبل */
 .dumbbells {
-    top: 48%;
+    top: 51%;
     left: 10%;
     right: auto;
     animation-delay: 2s;
@@ -186,10 +215,20 @@ body {
         top: 27%;
     }
 
-    .features {
-        width: 82%;
+    .features-wrap {
+        width: 88%;
         top: 48%;
         max-width: none;
+    }
+
+    .feature-labels {
+        margin-top: 5px;
+        gap: 2px;
+    }
+
+    .feature-label {
+        font-size: 12px;
+        line-height: 1.5;
     }
 
     .weight {
@@ -215,7 +254,7 @@ body {
     }
 
     .dumbbells {
-        top: 48%;
+        top: 51%;
         left: 10%;
     }
 
@@ -259,11 +298,32 @@ body {
 >
 
 <!-- الخانات الثلاثة -->
-<img
-    class="features"
-    src="./features-no-turquoise-text-outline(1).png"
-    alt="تمارين متنوعة وبرامج تدريب ومتابعة التقدم"
->
+<div class="features-wrap">
+
+    <img
+        class="features"
+        src="./features-panels-no-labels(1).png"
+        alt="خانات مميزات BODY EXERCISE"
+    >
+
+    <!-- الكلام تحت الخانات -->
+    <div class="feature-labels">
+
+        <div class="feature-label">
+            متابعة تقدمك
+        </div>
+
+        <div class="feature-label">
+            برامج تدريب منتظمة
+        </div>
+
+        <div class="feature-label">
+            تمارين متنوعة
+        </div>
+
+    </div>
+
+</div>
 
 <!-- الأوزان -->
 <img
