@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -42,16 +43,30 @@ body {
     z-index: 5;
 }
 
+/* الخانات الثلاثة */
+.features {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 88%;
+    max-width: 600px;
+    height: auto;
+    object-fit: contain;
+    z-index: 6;
+}
+
 /* الأوزان */
 .weight {
     position: absolute;
     width: 65px;
     height: 65px;
     object-fit: contain;
-    z-index: 8;
+    z-index: 9;
     animation: float 4s ease-in-out infinite;
 }
 
+/* قبضة السحب الضيقة */
 .v-grip {
     top: 18%;
     left: 12%;
@@ -59,6 +74,7 @@ body {
     height: 75px;
 }
 
+/* حبل الكابل */
 .rope {
     top: calc(17% - 40px);
     right: 12%;
@@ -67,27 +83,30 @@ body {
     animation-delay: .3s;
 }
 
+/* قرص الوزن */
 .plate {
     top: 35%;
     right: 10%;
     animation-delay: .5s;
 }
 
+/* مقبض الكابل */
 .cable {
-    top: 55%;
+    top: 62%;
     left: 5%;
     animation-delay: 1s;
 }
 
+/* الكيتل بيل */
 .kettlebell {
-    top: 65%;
+    top: 62%;
     right: 12%;
     animation-delay: 1.5s;
 }
 
-/* رفع الدنابل لفوق شوية */
+/* زوج الدمبل */
 .dumbbells {
-    top: 39%;
+    top: 51%;
     left: 10%;
     right: auto;
     animation-delay: 2s;
@@ -97,51 +116,30 @@ body {
     0%, 100% {
         transform: translateY(0) rotate(0deg);
     }
+
     50% {
         transform: translateY(-15px) rotate(5deg);
     }
 }
 
-/* الخانات الثلاثة */
-.features {
-    position: absolute;
-    top: 49%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 88%;
-    max-width: 600px;
-    z-index: 7;
-}
-
-.features img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-/* الكلام */
+/* الكلام والزر */
 .content {
     position: absolute;
-    top: 50%;
+    top: 68%;
     left: 50%;
-    transform: translate(-50%, 150px);
+    transform: translateX(-50%);
     width: 100%;
     padding: 0 15px;
     text-align: center;
-    z-index: 9;
+    z-index: 7;
 }
 
 .content h1 {
-    position: relative;
-    top: -145px;
     font-size: 24px;
     line-height: 1.8;
     font-weight: bold;
     font-style: italic;
-    transform: skewX(-5deg);
     text-shadow: 0 0 12px rgba(255,255,255,.35);
-    white-space: nowrap;
 }
 
 /* زر ابدأ الآن */
@@ -149,7 +147,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 10px auto 0;
+    margin: 65px auto 0;
     width: 62%;
     max-width: 520px;
     height: 52px;
@@ -180,11 +178,18 @@ body {
     transform: scale(1.02);
 }
 
-/* الموبايل */
+/* إعدادات الموبايل */
 @media (max-width: 600px) {
+
     .logo {
         width: 270px;
         top: 27%;
+    }
+
+    .features {
+        width: 88%;
+        top: 48%;
+        max-width: none;
     }
 
     .weight {
@@ -206,34 +211,32 @@ body {
 
     .cable {
         left: 5%;
+        top: 62%;
     }
 
-    /* الدنابل أعلى شوية */
     .dumbbells {
-        top: 38%;
+        top: 51%;
         left: 10%;
     }
 
-    /* تصغير الخانات */
-    .features {
-        top: 49%;
-        width: 88%;
-        max-width: 420px;
+    .kettlebell {
+        top: 62%;
+        right: 12%;
     }
 
     .content {
-        transform: translate(-50%, 150px);
+        top: 68%;
+        transform: translateX(-50%);
     }
 
     .content h1 {
-        top: -145px;
         font-size: 20px;
         line-height: 2;
         white-space: nowrap;
     }
 
     .start-button {
-        margin-top: 10px;
+        margin-top: 65px;
         width: 62%;
         height: 52px;
         max-width: none;
@@ -248,42 +251,60 @@ body {
 
 <div class="background"></div>
 
-<img class="logo"
-src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png"
-alt="شعار الموقع">
+<!-- الشعار -->
+<img
+    class="logo"
+    src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png"
+    alt="BODY EXERCISE"
+>
 
-<img class="weight v-grip"
-src="./قبضة-ضيقة-فقط.png"
-alt="قبضة سحب ضيقة">
-
-<img class="weight rope"
-src="./floating-rope.png"
-alt="حبل كابل">
-
-<img class="weight plate"
-src="./floating-weight-plate.png"
-alt="قرص وزن">
-
-<img class="weight cable"
-src="./floating-cable-handle.png"
-alt="مقبض كابل">
-
-<img class="weight kettlebell"
-src="./floating-kettlebell.png"
-alt="كيتل بيل">
-
-<img class="weight dumbbells"
-src="./floating-pair-dumbbells.png"
-alt="زوج دمبل">
-
-<!-- صورة الخانات الثلاثة -->
-<div class="features">
-    <img
+<!-- الخانات الثلاثة -->
+<img
+    class="features"
     src="./features-no-turquoise-text-outline(1).png"
-    alt="تمارين متنوعة وبرامج تدريب منتظمة ومتابعة تقدمك">
-</div>
+    alt="تمارين متنوعة وبرامج تدريب ومتابعة التقدم"
+>
 
+<!-- الأوزان -->
+<img
+    class="weight v-grip"
+    src="./قبضة-ضيقة-فقط.png"
+    alt="قبضة سحب ضيقة"
+>
+
+<img
+    class="weight rope"
+    src="./floating-rope.png"
+    alt="حبل كابل"
+>
+
+<img
+    class="weight plate"
+    src="./floating-weight-plate.png"
+    alt="قرص وزن"
+>
+
+<img
+    class="weight cable"
+    src="./floating-cable-handle.png"
+    alt="مقبض كابل"
+>
+
+<img
+    class="weight kettlebell"
+    src="./floating-kettlebell.png"
+    alt="كيتل بيل"
+>
+
+<img
+    class="weight dumbbells"
+    src="./floating-pair-dumbbells.png"
+    alt="زوج دمبل"
+>
+
+<!-- الكلام والزر -->
 <div class="content">
+
     <h1>
         ابدأ رحلتك نحو جسم أقوى
         <br>
@@ -293,6 +314,7 @@ alt="زوج دمبل">
     <a href="./login.html" class="start-button">
         ابدأ الآن
     </a>
+
 </div>
 
 </body>
