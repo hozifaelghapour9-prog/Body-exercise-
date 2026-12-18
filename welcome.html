@@ -32,7 +32,6 @@ body {
     z-index: 1;
 }
 
-/* الشعار */
 .logo {
     position: absolute;
     top: 27%;
@@ -43,98 +42,68 @@ body {
     z-index: 5;
 }
 
-/* مجموعة الخانات */
-.features-wrap {
+.features {
     position: absolute;
     top: 48%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 92%;
+    width: 88%;
     max-width: 600px;
+    height: auto;
+    object-fit: contain;
     z-index: 6;
 }
 
-/* صورة الإطارات الكاملة */
-.features {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-/* الكلام تحت كل خانة */
-.feature-labels {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    direction: rtl;
-    text-align: center;
-    margin-top: 5px;
-    gap: 4px;
-}
-
-.feature-labels span {
-    font-size: 17px;
-    font-weight: bold;
-    color: #fff;
-    white-space: nowrap;
-    text-shadow:
-        0 2px 4px #000,
-        0 0 8px rgba(0,0,0,.9);
-}
-
-/* الأوزان */
+/* تصغير جميع الأوزان */
 .weight {
     position: absolute;
-    width: 65px;
-    height: 65px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
     z-index: 9;
     animation: float 4s ease-in-out infinite;
 }
 
-/* قبضة السحب الضيقة */
 .v-grip {
     top: 18%;
     left: 12%;
-    width: 75px;
-    height: 75px;
+    width: 55px;
+    height: 55px;
 }
 
-/* حبل الكابل */
 .rope {
     top: calc(17% - 40px);
     right: 12%;
-    width: 65px;
-    height: 85px;
+    width: 48px;
+    height: 65px;
     animation-delay: .3s;
 }
 
-/* قرص الوزن */
 .plate {
     top: 35%;
     right: 10%;
     animation-delay: .5s;
 }
 
-/* مقبض الكابل */
 .cable {
     top: 62%;
     left: 5%;
     animation-delay: 1s;
 }
 
-/* الكيتل بيل */
 .kettlebell {
     top: 62%;
     right: 12%;
     animation-delay: 1.5s;
 }
 
-/* زوج الدمبل - مرفوع حتى لا يغطي الكلام */
+/* الدمبل أصغر ومرفوع لأعلى */
 .dumbbells {
-    top: 44%;
+    top: 48%;
     left: 10%;
     right: auto;
+    width: 43px;
+    height: 43px;
     animation-delay: 2s;
 }
 
@@ -142,13 +111,11 @@ body {
     0%, 100% {
         transform: translateY(0) rotate(0deg);
     }
-
     50% {
-        transform: translateY(-15px) rotate(5deg);
+        transform: translateY(-10px) rotate(5deg);
     }
 }
 
-/* الكلام والزر */
 .content {
     position: absolute;
     top: 68%;
@@ -168,7 +135,6 @@ body {
     text-shadow: 0 0 12px rgba(255,255,255,.35);
 }
 
-/* زر ابدأ الآن */
 .start-button {
     display: flex;
     align-items: center;
@@ -185,14 +151,12 @@ body {
     text-align: center;
     font-size: 28px;
     font-weight: bold;
-
     box-shadow:
         0 0 10px #20CFC5,
         0 0 25px rgba(32,207,197,.8),
         0 0 45px rgba(32,207,197,.35),
         inset 0 2px 8px rgba(255,255,255,.4),
         inset 0 -5px 10px rgba(0,0,0,.15);
-
     transition: .3s;
 }
 
@@ -204,44 +168,39 @@ body {
     transform: scale(1.02);
 }
 
-/* إعدادات الموبايل */
 @media (max-width: 600px) {
-
     .logo {
         width: 270px;
         top: 27%;
     }
 
-    .features-wrap {
-        width: 92%;
+    .features {
+        width: 88%;
         top: 48%;
         max-width: none;
     }
 
-    .feature-labels {
-        margin-top: 5px;
-        gap: 2px;
-    }
-
-    .feature-labels span {
-        font-size: 15px;
-    }
-
+    /* الأوزان أصغر على الموبايل */
     .weight {
-        width: 55px;
-        height: 55px;
+        width: 40px;
+        height: 40px;
     }
 
     .v-grip {
-        width: 63px;
-        height: 63px;
+        width: 48px;
+        height: 48px;
     }
 
     .rope {
-        width: 55px;
-        height: 75px;
+        width: 43px;
+        height: 58px;
         top: calc(17% - 40px);
         right: 12%;
+    }
+
+    .plate {
+        top: 35%;
+        right: 10%;
     }
 
     .cable {
@@ -249,15 +208,17 @@ body {
         top: 62%;
     }
 
-    /* الدمبل مرفوع بعيد عن الكلام */
-    .dumbbells {
-        top: 44%;
-        left: 10%;
-    }
-
     .kettlebell {
         top: 62%;
         right: 12%;
+    }
+
+    /* الدمبل مرفوع ومصغر */
+    .dumbbells {
+        top: 48%;
+        left: 10%;
+        width: 36px;
+        height: 36px;
     }
 
     .content {
@@ -287,31 +248,18 @@ body {
 
 <div class="background"></div>
 
-<!-- الشعار -->
 <img
     class="logo"
     src="./a_clean_png_style_graphic_logo_image_on_a_transpar.png"
     alt="BODY EXERCISE"
 >
 
-<!-- الخانات الثلاثة -->
-<div class="features-wrap">
+<img
+    class="features"
+    src="./features-panels-no-labels(1).png"
+    alt="تمارين متنوعة وبرامج تدريب ومتابعة التقدم"
+>
 
-    <img
-        class="features"
-        src="./features-panels-no-labels(1).png"
-        alt="خانات مميزات BODY EXERCISE"
-    >
-
-    <div class="feature-labels">
-        <span>تمارين متنوعة</span>
-        <span>برامج تدريب منظمة</span>
-        <span>متابعة تقدمك</span>
-    </div>
-
-</div>
-
-<!-- الأوزان -->
 <img
     class="weight v-grip"
     src="./قبضة-ضيقة-فقط.png"
@@ -348,9 +296,7 @@ body {
     alt="زوج دمبل"
 >
 
-<!-- الكلام والزر -->
 <div class="content">
-
     <h1>
         ابدأ رحلتك نحو جسم أقوى
         <br>
@@ -360,7 +306,6 @@ body {
     <a href="./login.html" class="start-button">
         ابدأ الآن
     </a>
-
 </div>
 
 </body>
