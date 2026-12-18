@@ -43,18 +43,18 @@ body {
     z-index: 5;
 }
 
-/* الخانات الثلاثة والكلام */
+/* مجموعة الخانات */
 .features-wrap {
     position: absolute;
     top: 48%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 88%;
+    width: 92%;
     max-width: 600px;
     z-index: 6;
 }
 
-/* صورة الخانات بدون الكلام */
+/* صورة الإطارات الكاملة */
 .features {
     display: block;
     width: 100%;
@@ -62,27 +62,24 @@ body {
     object-fit: contain;
 }
 
-/* الكلام أسفل كل خانة */
+/* الكلام تحت كل خانة */
 .feature-labels {
-    direction: ltr;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    align-items: start;
+    direction: rtl;
     text-align: center;
-    gap: 3px;
     margin-top: 5px;
+    gap: 4px;
 }
 
-.feature-label {
-    direction: rtl;
-    color: #fff;
-    font-size: 15px;
+.feature-labels span {
+    font-size: 17px;
     font-weight: bold;
-    line-height: 1.4;
+    color: #fff;
     white-space: nowrap;
     text-shadow:
-        0 2px 3px #000,
-        0 0 7px rgba(32,207,197,.65);
+        0 2px 4px #000,
+        0 0 8px rgba(0,0,0,.9);
 }
 
 /* الأوزان */
@@ -216,7 +213,7 @@ body {
     }
 
     .features-wrap {
-        width: 88%;
+        width: 92%;
         top: 48%;
         max-width: none;
     }
@@ -226,9 +223,8 @@ body {
         gap: 2px;
     }
 
-    .feature-label {
-        font-size: 12px;
-        line-height: 1.5;
+    .feature-labels span {
+        font-size: 15px;
     }
 
     .weight {
@@ -297,7 +293,7 @@ body {
     alt="BODY EXERCISE"
 >
 
-<!-- الخانات الثلاثة -->
+<!-- الخانات الثلاثة بدون كلام داخل الصورة -->
 <div class="features-wrap">
 
     <img
@@ -306,21 +302,11 @@ body {
         alt="خانات مميزات BODY EXERCISE"
     >
 
-    <!-- الكلام تحت الخانات -->
+    <!-- الكلام تحت كل خانة -->
     <div class="feature-labels">
-
-        <div class="feature-label">
-            متابعة تقدمك
-        </div>
-
-        <div class="feature-label">
-            برامج تدريب منتظمة
-        </div>
-
-        <div class="feature-label">
-            تمارين متنوعة
-        </div>
-
+        <span>تمارين متنوعة</span>
+        <span>برامج تدريب منظمة</span>
+        <span>متابعة تقدمك</span>
     </div>
 
 </div>
