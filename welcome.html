@@ -35,7 +35,7 @@ body {
 /* الشعار */
 .logo {
     position: absolute;
-    top: 27%;
+    top: 25%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 300px;
@@ -43,45 +43,17 @@ body {
     z-index: 5;
 }
 
-/* مجموعة الخانات */
-.features-area {
+/* الخانات الثلاثة */
+.features {
     position: absolute;
     top: 48%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 88%;
     max-width: 600px;
-    z-index: 6;
-}
-
-/* صورة الخانات بدون كلام */
-.features {
-    display: block;
-    width: 100%;
     height: auto;
     object-fit: contain;
-}
-
-/* الكلام تحت كل خانة */
-.feature-labels {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    direction: rtl;
-    gap: 8px;
-    width: 100%;
-    margin-top: 10px;
-    text-align: center;
-}
-
-.feature-label {
-    font-size: 18px;
-    font-weight: bold;
-    line-height: 1.5;
-    white-space: nowrap;
-    color: #fff;
-    text-shadow:
-        0 2px 4px #000,
-        0 0 8px rgba(255,255,255,.25);
+    z-index: 6;
 }
 
 /* الأوزان */
@@ -150,10 +122,10 @@ body {
     }
 }
 
-/* الكلام الرئيسي والزر */
+/* الكلام والزر */
 .content {
     position: absolute;
-    top: 68%;
+    top: 66.5%;
     left: 50%;
     transform: translateX(-50%);
     width: 100%;
@@ -211,23 +183,13 @@ body {
 
     .logo {
         width: 270px;
-        top: 27%;
+        top: 25%;
     }
 
-    .features-area {
+    .features {
         width: 88%;
         top: 48%;
         max-width: none;
-    }
-
-    .feature-labels {
-        gap: 5px;
-        margin-top: 12px;
-    }
-
-    .feature-label {
-        font-size: 16px;
-        line-height: 1.5;
     }
 
     .weight {
@@ -263,7 +225,7 @@ body {
     }
 
     .content {
-        top: 68%;
+        top: 66.5%;
         transform: translateX(-50%);
     }
 
@@ -296,31 +258,12 @@ body {
     alt="BODY EXERCISE"
 >
 
-<!-- الخانات الثلاثة والكلام أسفلها -->
-<div class="features-area">
-
-    <img
-        class="features"
-        src="./features-panels-no-labels(1).png"
-        alt="مميزات الموقع"
-    >
-
-    <div class="feature-labels">
-
-        <div class="feature-label">
-            تمارين متنوعة
-        </div>
-
-        <div class="feature-label">
-            برامج تدريب منظمة
-        </div>
-
-        <div class="feature-label">
-            متابعة تقدمك
-        </div>
-
-    </div>
-</div>
+<!-- الخانات الثلاثة -->
+<img
+    class="features"
+    src="./features-panels-no-labels(1).png"
+    alt="تمارين متنوعة وبرامج تدريب ومتابعة التقدم"
+>
 
 <!-- الأوزان -->
 <img
