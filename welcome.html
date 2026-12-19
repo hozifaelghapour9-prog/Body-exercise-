@@ -43,17 +43,42 @@ body {
     z-index: 5;
 }
 
-/* الخانات الثلاثة */
-.features {
+/* الخانات الثلاثة والكلام تحتها */
+.features-container {
     position: absolute;
     top: 48%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 88%;
     max-width: 600px;
+    z-index: 6;
+}
+
+.features {
+    display: block;
+    width: 100%;
     height: auto;
     object-fit: contain;
-    z-index: 6;
+}
+
+/* أسماء الخانات */
+.features-labels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    direction: rtl;
+    gap: 10px;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.features-labels span {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-shadow:
+        0 0 5px rgba(255,255,255,.5),
+        0 2px 5px #000;
 }
 
 /* الأوزان */
@@ -186,10 +211,19 @@ body {
         top: 25%;
     }
 
-    .features {
+    .features-container {
         width: 88%;
         top: 48%;
         max-width: none;
+    }
+
+    .features-labels {
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .features-labels span {
+        font-size: 16px;
     }
 
     .weight {
@@ -259,11 +293,22 @@ body {
 >
 
 <!-- الخانات الثلاثة -->
-<img
-    class="features"
-    src="./features-panels-no-labels(1).png"
-    alt="تمارين متنوعة وبرامج تدريب ومتابعة التقدم"
->
+<div class="features-container">
+
+    <img
+        class="features"
+        src="./features-panels-no-labels(1).png"
+        alt="الخانات الرئيسية"
+    >
+
+    <!-- الكلام تحت كل خانة -->
+    <div class="features-labels">
+        <span>تمارين متنوعة</span>
+        <span>برامج تدريب منظمة</span>
+        <span>متابعة تقدمك</span>
+    </div>
+
+</div>
 
 <!-- الأوزان -->
 <img
