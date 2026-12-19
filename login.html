@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -122,6 +121,12 @@
     }
 
     .field::placeholder { color:#aab4c0; }
+
+    /* تنسيق خانة البريد الإلكتروني */
+    #email {
+      direction:ltr;
+      text-align:left;
+    }
 
     .field:focus {
       outline:none;
@@ -390,7 +395,8 @@
     <label id="emailLabel" class="hidden">
       البريد الإلكتروني
       <input class="field" id="email" type="email"
-        autocomplete="email" dir="ltr">
+        autocomplete="email" dir="ltr"
+        placeholder="Email address">
     </label>
 
     <label id="genderLabel" class="hidden">
